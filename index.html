@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Track</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Left pane: the card list, drawn by app.js as one boxed section per group -->
+  <main id="card-pane" aria-label="Cards">
+    <p class="status" id="status">Loading cards…</p>
+  </main>
+
+  <!-- Right pane: controls -->
+  <aside id="controls">
+    <h1>Quick Track</h1>
+
+    <fieldset id="grouping-picker">
+      <legend>Show cards</legend>
+      <!-- Radio buttons are generated from GROUPINGS in app.js -->
+    </fieldset>
+
+    <p class="meta" id="meta"></p>
+  </aside>
+</body>
+</html>

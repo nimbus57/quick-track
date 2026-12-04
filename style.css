@@ -1,0 +1,132 @@
+:root {
+  color-scheme: dark;
+  --bg: #15171b;
+  --panel: #1c1f25;
+  --box: #22262d;
+  --border: #353b45;
+  --text: #e8e6e1;
+  --muted: #9aa2ac;
+  --accent: #d9a441; /* selected control */
+  --controls-width: 17rem;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--text);
+  display: grid;
+  grid-template-columns: 1fr var(--controls-width);
+  height: 100vh;
+}
+
+/* ---- Left pane: card list ---- */
+
+#card-pane {
+  overflow-y: auto;  /* the list scrolls; the controls stay put */
+  padding: 1rem;
+}
+
+.group {
+  background: var(--box);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.group h2 {
+  position: sticky;  /* section title stays visible while scrolling through it */
+  top: -1rem;        /* cancels #card-pane's top padding */
+  z-index: 1;
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  font-size: 1rem;
+  background: var(--box);
+  border-bottom: 1px solid var(--border);
+  border-radius: 6px 6px 0 0;
+}
+
+.group h2 .count {
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 0.85em;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.4rem;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.status {
+  color: var(--muted);
+  max-width: 40rem;
+  line-height: 1.5;
+}
+
+/* ---- Right pane: controls ---- */
+
+#controls {
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+#controls h1 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+fieldset {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem 0.75rem;
+  margin: 0 0 1rem;
+}
+
+legend {
+  color: var(--muted);
+  padding: 0 0.3rem;
+}
+
+fieldset label {
+  display: block;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+
+input[type="radio"] { accent-color: var(--accent); }
+
+.meta {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+/* ---- Narrow screens: controls on top ---- */
+
+@media (max-width: 40rem) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  #controls { order: -1; border-left: none; border-bottom: 1px solid var(--border); }
+}
