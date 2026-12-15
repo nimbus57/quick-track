@@ -8,7 +8,8 @@ to be expanded later.
 
 - Plain HTML, CSS and JavaScript. **No React, no frameworks, no build step, no bundler.**
 - Python standard library only for scripts (no pip installs).
-- Developed on Windows in VS Code, tracked with git (branch `main`; remote to be added later).
+- Developed on Windows in VS Code, tracked with git (branch `main`, remote `origin` =
+  https://github.com/nimbus57/quick-track).
 - I'm getting back into programming and want to write parts of this myself. When adding
   something non-trivial, explain the approach and name the concepts involved; don't just
   drop in large blocks of code. Small, reviewable steps.
