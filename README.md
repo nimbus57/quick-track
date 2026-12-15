@@ -1,26 +1,40 @@
 # Quick Track
 
-Browse the current Hearthstone Battlegrounds (Solo) minion pool, grouped by tier.
+A small, plain-web browser for the Hearthstone Battlegrounds minion pool, laid out like the in-game card list. No framework, no build step, no server.
 
-## Setup
+## Using it
 
-1. Get the card data (needs Python 3, no extra packages):
+Open `index.html` in a browser.
 
-   ```
-   python scripts/fetch_cards.py
-   ```
+- **Left pane:** tier filter (All, or Tier 1–7) and the keyword colour legend.
+- **Middle pane:** results, one box per tribe, tiers nested inside, cards A–Z within each tier.
+- **Right pane:** tribe filter (Any, a single tribe, All-type, or No tribe). Picking one tribe also shows the All-type box. Minions with two tribes appear in both boxes.
+- **Card tiles:** name, attack/health (`4/6`), and printed keywords as chips coloured by group (combat, trigger, other).
+- **Click a card** to see its raw JSON in a centred pop-out. Click it again, click outside, or press Esc to close.
 
-   After a game patch, run it again. `--inspect` shows which Battlegrounds fields the dump has;
-   `--offline` re-filters the last download without fetching.
+## Files
 
-2. Serve the folder and open it:
+```
+index.html              page structure (three panes + pop-out)
+style.css               all styling
+app.js                  filtering, grouping, rendering, keywords, pop-out
+data/bg-cards.js        card data: window.QUICK_TRACK_DATA = {...} (generated)
+scripts/fetch_cards.py  downloads and filters the card data
+CLAUDE.md               design notes, data field notes, open questions
+```
 
-   ```
-   python -m http.server
-   ```
+## Updating the card data
 
-   Then visit http://localhost:8000. Opening `index.html` directly won't work, because browsers
-   block `fetch()` on `file://` pages.
+After a game patch, run (Python 3, no extra packages):
 
-Card data comes from [HearthstoneJSON](https://hearthstonejson.com/). Hearthstone and its card
-data are © Blizzard Entertainment; this project is not affiliated with Blizzard.
+```
+python scripts/fetch_cards.py
+```
+
+This downloads the full card dump from HearthstoneJSON, keeps the Battlegrounds pool minions, and rewrites `data/bg-cards.js`. Options: `--inspect` lists the Battlegrounds fields in the dump; `--offline` re-filters the last download without fetching.
+
+The data is loaded with a `<script>` tag rather than `fetch()`, which is why the page works when opened straight from disk.
+
+## Credits
+
+Card data from [HearthstoneJSON](https://hearthstonejson.com/). Hearthstone and its card data are © Blizzard Entertainment; this project is not affiliated with Blizzard.
