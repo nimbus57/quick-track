@@ -91,6 +91,13 @@ const KEYWORDS = [
   { label: "Mission",         group: "other",   tag: "BACON_MISSION" },
 ];
 
+// The keyword groups, in display order, with their headings in the keyword filter.
+const KEYWORD_GROUPS = [
+  { group: "combat",  label: "Combat" },
+  { group: "trigger", label: "Trigger" },
+  { group: "other",   label: "Other" },
+];
+
 function keywordsOf(card) {
   const mechanics = card.mechanics ?? [];
   const text = card.text ?? "";
@@ -109,7 +116,7 @@ const state = {
   tiers: [],      // every tier number in the data
   tier: "all",    // "all" or a tier number
   tribe: ANY,     // ANY or a tribe key
-  keyword: ANY,   // ANY or a keyword label from KEYWORDS (e.g. "Taunt")
+  keyword: ANY,   // ANY, a keyword label ("Taunt") or a keyword group ("combat")
   cardsById: new Map(),    // card id -> full card object, for the detail pop-out
   keywordsById: new Map(), // card id -> [keyword], worked out once at startup
 };
@@ -125,8 +132,19 @@ function matchesTier(card) {
   return state.tier === "all" || card.techLevel === state.tier;
 }
 
-function hasKeyword(card, label) {
-  return label === ANY || state.keywordsById.get(card.id).some((kw) => kw.label === label);
+// `choice` is ANY, a keyword label ("Taunt") or a whole group ("combat").
+// Group keys are lowercase and labels capitalised, so they can't clash.
+function hasKeyword(card, choice) {
+  return (
+    choice === ANY ||
+    state.keywordsById.get(card.id).some((kw) => kw.label === choice || kw.group === choice)
+  );
+}
+
+// How a keyword choice reads in text: "Taunt", or "a Combat keyword".
+function keywordChoiceLabel(choice) {
+  const group = KEYWORD_GROUPS.find((g) => g.group === choice);
+  return group ? `a ${group.label} keyword` : choice;
 }
 
 function buildView() {
@@ -209,7 +227,7 @@ function renderTribeSection({ tribe, count, tiers }) {
   if (tiers.length === 0) {
     // e.g. "No minions.", "No minions at tier 3.", "No minions at tier 3 with Taunt."
     const where = state.tier === "all" ? "" : ` at tier ${state.tier}`;
-    const withKw = state.keyword === ANY ? "" : ` with ${state.keyword}`;
+    const withKw = state.keyword === ANY ? "" : ` with ${keywordChoiceLabel(state.keyword)}`;
     box.append(el("p", "empty", `No minions${where}${withKw}.`));
   } else {
     for (const tierGroup of tiers) box.append(renderTierGroup(tierGroup));
@@ -303,15 +321,20 @@ function renderRadioGroup(fieldset, name, options, current, onChange) {
 
 // Keyword filter (left pane): "All", then one heading per group, coloured like
 // that group's chips (so the headings double as the colour legend), with the
-// group's keywords A–Z under it. This is only the picker's order; chips on card
-// tiles keep the KEYWORDS order.
-const KEYWORD_GROUPS = [
-  { group: "combat",  label: "Combat" },
-  { group: "trigger", label: "Trigger" },
-  { group: "other",   label: "Other" },
-];
+// group's keywords A–Z under it. The headings are options too: picking one shows
+// minions with any keyword in that group. This is only the picker's order; chips
+// on card tiles keep the KEYWORDS order.
+const keywordCountEls = new Map(); // choice (label or group) -> its "(n)" span, refreshed by render()
 
-const keywordCountEls = new Map(); // keyword label -> its "(n)" span, refreshed by render()
+// An option's visible content: the text (styled by `className`) plus an empty
+// count span, remembered in keywordCountEls so render() can fill it in.
+function keywordOptionContent(choice, className, text) {
+  const count = el("span", "count");
+  keywordCountEls.set(choice, count);
+  const content = el("span");
+  content.append(el("span", className, text), " ", count);
+  return content;
+}
 
 function renderKeywordPicker() {
   const fieldset = document.getElementById("keyword-picker");
@@ -320,24 +343,24 @@ function renderKeywordPicker() {
   renderRadioGroup(fieldset, "keyword", [{ value: ANY, label: "All" }], state.keyword, onChange);
 
   for (const { group, label } of KEYWORD_GROUPS) {
-    fieldset.append(el("p", `kw-group-title kw-${group}`, label));
-
-    const options = KEYWORDS
+    const heading = {
+      value: group,
+      label: keywordOptionContent(group, `kw-group-title kw-${group}`, label),
+    };
+    const keywords = KEYWORDS
       .filter((kw) => kw.group === group)
       .sort((a, b) => a.label.localeCompare(b.label))
-      .map((kw) => {
-        const count = el("span", "count");
-        keywordCountEls.set(kw.label, count);
-        const content = el("span");
-        content.append(el("span", `kw kw-${group}`, kw.label), " ", count);
-        return { value: kw.label, label: content };
-      });
+      .map((kw) => ({
+        value: kw.label,
+        label: keywordOptionContent(kw.label, `kw kw-${group}`, kw.label),
+      }));
 
-    renderRadioGroup(fieldset, "keyword", options, state.keyword, onChange);
+    // All in one radio group ("keyword"), so exactly one item is ever selected.
+    renderRadioGroup(fieldset, "keyword", [heading, ...keywords], state.keyword, onChange);
   }
 }
 
-// Each keyword's count = how many minions you'd see if you picked it, given the
+// Each option's count = how many minions you'd see if you picked it, given the
 // current tier and tribe. A dual-tribe minion counts once, even though it shows
 // in two tribe sections. Counts ignore the keyword choice itself; otherwise
 // every other keyword would read 0.
@@ -346,8 +369,8 @@ function updateKeywordCounts() {
   const pool = state.cards.filter(
     (card) => matchesTier(card) && tribesOf(card).some((t) => tribes.includes(t))
   );
-  for (const [label, countEl] of keywordCountEls) {
-    countEl.textContent = `(${pool.filter((card) => hasKeyword(card, label)).length})`;
+  for (const [choice, countEl] of keywordCountEls) {
+    countEl.textContent = `(${pool.filter((card) => hasKeyword(card, choice)).length})`;
   }
 }
 

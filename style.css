@@ -185,8 +185,6 @@ legend {
    it can drop the chip background. That makes the headings the colour legend. */
 .kw-group-title {
   background: none;
-  margin: 0.6rem 0 0.15rem;
-  padding: 0 0.6rem;
   font-size: 0.8em;
   font-weight: 600;
   text-transform: uppercase;
@@ -195,6 +193,8 @@ legend {
 
 /* Keyword options are tighter than tier/tribe rows: there are 17 of them. */
 #keyword-picker .option { padding: 0.2rem 0.6rem; }
+/* A gap above each group heading row (they're clickable options too). */
+#keyword-picker .option:has(.kw-group-title) { margin-top: 0.5rem; }
 .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .card.is-open {
   border-color: var(--accent);

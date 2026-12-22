@@ -80,7 +80,8 @@ Modelled on the in-game card list: **three panes**.
 - **Left:** tier filter, single choice: All, or one tier. Under it the keyword filter, single
   choice: All, or one keyword (`renderKeywordPicker()`, built from `KEYWORDS`). Keywords are
   grouped under coloured Combat / Trigger / Other headings, which double as the chip colour
-  legend, A–Z within each group. Each keyword shows a count: minions you'd see if you picked it,
+  legend, A–Z within each group. The headings are options too (value = group key, e.g.
+  `"combat"`): minions with any keyword in that group. Each option shows a count: minions you'd see if you picked it,
   given the current tier and tribe (dual-tribe minions count once). Then the data date.
 - **Middle:** results, always grouped **tribe first, then tier**, a nested list. One box per
   tribe section, tier sub-groups inside it, cards A–Z within each tier.
