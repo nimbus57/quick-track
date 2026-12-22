@@ -126,6 +126,14 @@ Display names for tribe keys live in `TRIBE_LABELS` (e.g. `MECHANICAL` → "Mech
 2. Keyword filter / grouping (same `KEYWORDS` list the chips use).
 3. Maybe: grey out filter options that would show nothing, with counts beside each option.
 4. More card detail on tiles (text, maybe art).
+5. Later: the full list of Battlegrounds cards, not just pool minions, to work with separately.
+   Findings from the 2026-12-04 dump:
+   - Tavern spells: `isBattlegroundsPoolSpell` (80 cards), same kind of flag as the minions.
+   - 47 pool minions link a related card (token or spell) via `battlegroundsRelatedCard`
+     (a dbfId, e.g. Sewer Rat → Half-Shell). The rest are only named in `text`, so finding
+     those means fuzzy name-matching.
+   - `set: "BATTLEGROUNDS"` covers 6,173 cards (heroes, enchantments, trinkets, anomalies,
+     goldens, rotated-out cards). Too broad alone; filter by `type` and other fields.
 
 ## Open questions (decide before the relevant step)
 
