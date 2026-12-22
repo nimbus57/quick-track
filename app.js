@@ -61,10 +61,11 @@ function sectionTribes() {
 //
 // Most come from the card's `mechanics` array. We skip tags that aren't
 // printed keywords (TRIGGER_VISUAL, AURA, END_OF_TURN_TRIGGER).
-// Three keywords never appear in `mechanics`, only in the card's text, so
-// they're matched with a regular expression instead (`pattern`). We can't do
-// that for every keyword: text often *mentions* one without the card having it
-// ("Summon two Cublings with <b>Taunt</b>").
+// Activate never appears in `mechanics`, only in the card's text, so it's
+// matched with a regular expression instead (`pattern`). Avoid that where a tag
+// exists: text often *mentions* a keyword without the card having it
+// ("Summon two Cublings with <b>Taunt</b>"). Resilient and Mission were
+// text-matched too until their tags appeared (Dec 2026 data).
 // ---------------------------------------------------------------------------
 
 const KEYWORDS = [
@@ -75,7 +76,7 @@ const KEYWORDS = [
   { label: "Windfury",        group: "combat",  tag: "WINDFURY" },
   { label: "Venomous",        group: "combat",  tag: "VENOMOUS" },
   { label: "Stealth",         group: "combat",  tag: "STEALTH" },
-  { label: "Resilient",       group: "combat",  pattern: /<b>Resilient<\/b>/ },
+  { label: "Resilient",       group: "combat",  tag: "KEYWORD_RESILIENT" },
   // trigger: when the effect happens
   { label: "Battlecry",       group: "trigger", tag: "BATTLECRY" },
   { label: "Deathrattle",     group: "trigger", tag: "DEATHRATTLE" },
@@ -87,7 +88,7 @@ const KEYWORDS = [
   { label: "Choose One",      group: "other",   tag: "CHOOSE_ONE" },
   { label: "Discover",        group: "other",   tag: "DISCOVER" },
   { label: "Activate",        group: "other",   pattern: /<b>Activate \(\d+\):/ },
-  { label: "Mission",         group: "other",   pattern: /Mission:<\/b>/ },
+  { label: "Mission",         group: "other",   tag: "BACON_MISSION" },
 ];
 
 function keywordsOf(card) {

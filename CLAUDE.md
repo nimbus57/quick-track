@@ -64,9 +64,9 @@ The Battlegrounds fields are **not in HearthstoneJSON's official docs**. Confirm
 | `battlegroundsPremiumDbfId` | dbfId of the golden version (unused) |
 | `isBattlegroundsPoolSpell` | tavern spell in the pool (unused; spells are out of scope) |
 
-Counts in the 2026-12-04 data: **279 pool minions**, 28 of them Duos-only
-(T1 23, T2 38, T3 53, T4 61, T5 58, T6 33, T7 13). Ten tribes have 24–25 each, plus 33 with no
-tribe, 4 All-type and 2 Naga. No two cards share a name.
+Counts in the 2026-12-22 data: **281 pool minions**, 28 of them Duos-only
+(T1 23, T2 38, T3 51, T4 65, T5 58, T6 33, T7 13). Elemental has 27, the other nine tribes
+24–25 each, plus 33 with no tribe, 4 All-type and 2 Naga. No two cards share a name.
 
 `bg-cards.js` keeps the full card objects, so new *minion* views need no script change.
 
@@ -108,10 +108,12 @@ Display names for tribe keys live in `TRIBE_LABELS` (e.g. `MECHANICAL` → "Mech
 - Card tiles: name + attack/health ("2/4") on top; printed keywords as full-word chips below,
   coloured by group (combat / trigger / other, legend in the left pane), in the fixed order of
   `KEYWORDS` in app.js. Keywords come from `mechanics`, minus non-printed tags (`TRIGGER_VISUAL`,
-  `AURA`, `END_OF_TURN_TRIGGER`). Resilient, Activate and Mission are never in `mechanics`, so
-  they're regex-matched in `text`. Other keywords must NOT be text-matched: text often only
-  mentions a keyword ("Summon two Cublings with <b>Taunt</b>"). Keywords are computed once at
-  startup into `state.keywordsById`; card objects stay untouched so the pop-out shows raw data.
+  `AURA`, `END_OF_TURN_TRIGGER`). Resilient (`KEYWORD_RESILIENT`) and Mission (`BACON_MISSION`)
+  only got tags in the 2026-12-22 data; before that they were regex-matched in `text`. Activate
+  still has no tag, so it's the one keyword regex-matched in `text`. Other keywords must NOT be
+  text-matched: text often only mentions a keyword ("Summon two Cublings with <b>Taunt</b>";
+  Sin'dorei Straight Shot's "Remove ... <b>Resilient</b>" gave it a false chip). Keywords are
+  computed once at startup into `state.keywordsById`; card objects stay untouched so the pop-out shows raw data.
 - Card detail: each card tile is a `<button>`; clicking shows the card's raw JSON object
   (`JSON.stringify(card, null, 2)`, no reformatting) in a centred pop-out
   (`<div id="card-detail" popover="manual">`). Click the same card or anywhere outside to close;

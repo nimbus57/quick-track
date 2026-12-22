@@ -360,13 +360,13 @@ window.QUICK_TRACK_DATA = {
       "attack": 2,
       "battlegroundsPremiumDbfId": 136160,
       "cardClass": "NEUTRAL",
-      "collectionText": "[x]<b>Mission:</b> Fill your warband\nto give your minions\n+{1}/+{2} permanently.\n<i>(Done!)</i>",
       "cost": 0,
       "dbfId": 136159,
       "health": 3,
       "id": "BG37_400",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "TRIGGER_VISUAL"
       ],
       "name": "Patron Gatherer",
@@ -450,13 +450,13 @@ window.QUICK_TRACK_DATA = {
       "attack": 3,
       "battlegroundsPremiumDbfId": 129750,
       "cardClass": "WARRIOR",
-      "collectionText": "[x]<b>Mission:</b> Once this reaches\n{0} Attack, gain <b>Divine\nShield</b> permanently.\n<i>(Done!)</i>",
       "cost": 0,
       "dbfId": 129749,
       "health": 3,
       "id": "BG35_814",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "TRIGGER_VISUAL"
       ],
       "name": "Scarlet Survivor",
@@ -544,13 +544,13 @@ window.QUICK_TRACK_DATA = {
       "attack": 1,
       "battlegroundsPremiumDbfId": 136263,
       "cardClass": "ROGUE",
-      "collectionText": "[x]<b>Mission:</b> End your turn with\nthis at {0} Attack or higher\nto increase your maximum\nGold by {1}. <i>(Done!)</i>",
       "cost": 0,
       "dbfId": 136262,
       "health": 7,
       "id": "BG37_314",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "TRIGGER_VISUAL"
       ],
       "name": "Ambitious Cannoneer",
@@ -560,7 +560,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 2,
-      "text": "[x]<b>Mission:</b> End your turn with\nthis at 7 Attack or higher\nto increase your maximum\nGold by 1.",
+      "text": "[x]<b>Mission:</b> End your turn with\nthis at 6 Attack or higher\nto increase your maximum\nGold by 1.",
       "type": "MINION"
     },
     {
@@ -583,7 +583,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 2,
-      "text": "[x]Has +3/+2 for each other\nAncestral Automaton you've\nsummoned this game\n<i>(wherever this is)</i>.",
+      "text": "[x]Has +4/+2 for each other\nAncestral Automaton you've\nsummoned this game\n<i>(wherever this is)</i>.",
       "type": "MINION"
     },
     {
@@ -660,12 +660,12 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 3,
+      "attack": 4,
       "battlegroundsPremiumDbfId": 130146,
       "cardClass": "DRUID",
       "cost": 0,
       "dbfId": 130145,
-      "health": 2,
+      "health": 3,
       "id": "BG35_432",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -733,7 +733,6 @@ window.QUICK_TRACK_DATA = {
       "attack": 4,
       "battlegroundsPremiumDbfId": 116737,
       "cardClass": "MAGE",
-      "collectionText": "[x]When you sell this, give\nyour minions +{0}/+{1}.\nImprove your future\nBallers.",
       "cost": 0,
       "dbfId": 116736,
       "health": 3,
@@ -754,13 +753,13 @@ window.QUICK_TRACK_DATA = {
       "attack": 2,
       "battlegroundsPremiumDbfId": 113129,
       "cardClass": "NEUTRAL",
-      "collectionText": "<b>Mission:</b> Once this minion survives combat, get a Triple Reward. <i>(Done!)</i>",
       "cost": 0,
       "dbfId": 113128,
       "health": 2,
       "id": "BG30_103",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "TRIGGER_VISUAL"
       ],
       "name": "Free Travel Winner",
@@ -864,7 +863,7 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 1,
+      "attack": 2,
       "battlegroundsPremiumDbfId": 134522,
       "cardClass": "WARLOCK",
       "cost": 0,
@@ -872,6 +871,9 @@ window.QUICK_TRACK_DATA = {
       "health": 4,
       "id": "BG37_005",
       "isBattlegroundsPoolMinion": true,
+      "mechanics": [
+        "KEYWORD_RESILIENT"
+      ],
       "name": "Hardy Felhound",
       "race": "DEMON",
       "races": [
@@ -911,7 +913,7 @@ window.QUICK_TRACK_DATA = {
       "cardClass": "HUNTER",
       "cost": 0,
       "dbfId": 98939,
-      "health": 4,
+      "health": 3,
       "id": "BG26_805",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -925,7 +927,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 2,
-      "text": "<b>Start of Combat:</b> For the rest of this combat, your Beasts have +1 Attack.",
+      "text": "<b>Start of Combat:</b> For the rest of this combat, your minions have +1 Attack.",
       "type": "MINION"
     },
     {
@@ -1030,16 +1032,16 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 4,
+      "attack": 3,
       "battlegroundsPremiumDbfId": 134514,
       "cardClass": "NEUTRAL",
-      "collectionText": "<b>Mission:</b> Buy {1} cards to <b>Discover</b> a Tier 4 minion. <i>(Done!)</i>",
       "cost": 0,
       "dbfId": 134513,
-      "health": 4,
+      "health": 3,
       "id": "BG37_001",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "TRIGGER_VISUAL"
       ],
       "name": "Obsessive Artisan",
@@ -1101,7 +1103,7 @@ window.QUICK_TRACK_DATA = {
       "cardClass": "DRUID",
       "cost": 0,
       "dbfId": 70157,
-      "health": 4,
+      "health": 5,
       "id": "BG20_101",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -1214,7 +1216,6 @@ window.QUICK_TRACK_DATA = {
       "attack": 3,
       "battlegroundsPremiumDbfId": 117668,
       "cardClass": "MAGE",
-      "collectionText": "[x]When you sell this, give\nyour minions +{0}/+{1}.\nImprove your future\nBallers.",
       "cost": 0,
       "dbfId": 117667,
       "health": 4,
@@ -1303,7 +1304,7 @@ window.QUICK_TRACK_DATA = {
       "cardClass": "PRIEST",
       "cost": 0,
       "dbfId": 133104,
-      "health": 2,
+      "health": 1,
       "id": "BG36_116",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -1369,7 +1370,6 @@ window.QUICK_TRACK_DATA = {
       "attack": 1,
       "battlegroundsPremiumDbfId": 131699,
       "cardClass": "PRIEST",
-      "collectionText": "[x]When you sell this, get 2\nrandom Tavern spells.\nWhen you cast or <b>Pass</b> one,\ndiscard the other.",
       "cost": 0,
       "dbfId": 131698,
       "health": 3,
@@ -1484,6 +1484,30 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
+      "attack": 2,
+      "battlegroundsPremiumDbfId": 120026,
+      "battlegroundsRelatedCard": 108432,
+      "cardClass": "PALADIN",
+      "cost": 0,
+      "dbfId": 120025,
+      "health": 2,
+      "id": "BG32_172",
+      "isBattlegroundsPoolMinion": true,
+      "mechanics": [
+        "DEATHRATTLE",
+        "MAGNETIC"
+      ],
+      "name": "Auto Assembler",
+      "race": "MECHANICAL",
+      "races": [
+        "MECHANICAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 3,
+      "text": "[x]<b>Magnetic</b>\n<b>Deathrattle:</b> Summon an\n  Ancestral Automaton.",
+      "type": "MINION"
+    },
+    {
       "attack": 1,
       "battlegroundsPremiumDbfId": 122675,
       "cardClass": "WARRIOR",
@@ -1509,13 +1533,13 @@ window.QUICK_TRACK_DATA = {
       "attack": 3,
       "battlegroundsPremiumDbfId": 135700,
       "cardClass": "PALADIN",
-      "collectionText": "[x]<b><b>Divine Shield</b>. Mission:</b> Once\n{1} friendly minions lose\n<b>Divine Shield</b>, get two random\n      <b>Magnetic</b> Mechs. <i>(Done!)</i>   ",
       "cost": 0,
       "dbfId": 135699,
       "health": 1,
       "id": "BG37_180",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "DIVINE_SHIELD",
         "TRIGGER_VISUAL"
       ],
@@ -1529,7 +1553,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 3,
-      "text": "[x]<b><b>Divine Shield</b>. Mission:</b> Once\n5 friendly minions lose\n<b>Divine Shield</b>, get two random\n      <b>Magnetic</b> Mechs. <i>(5 left!)</i>",
+      "text": "[x]<b><b>Divine Shield</b>. Mission:</b> Once\n5 friendly minions lose\n<b>Divine Shield</b>, get two random\n      <b>Magnetic</b> Mechs. <i>(5 left!)</i>   ",
       "type": "MINION"
     },
     {
@@ -1559,13 +1583,13 @@ window.QUICK_TRACK_DATA = {
       "attack": 5,
       "battlegroundsPremiumDbfId": 134596,
       "cardClass": "DEATHKNIGHT",
-      "collectionText": "[x]<b>Mission:</b> Once {2} friendly\nminions die, your Undead have\n+{1} Attack this game, wherever\nthey are. <i>(Done!)</i>",
       "cost": 0,
       "dbfId": 134595,
       "health": 6,
       "id": "BG37_042",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "TRIGGER_VISUAL"
       ],
       "name": "Crypt Crawler",
@@ -1575,7 +1599,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 3,
-      "text": "[x]<b>Mission:</b> Once 18 friendly\nminions die, your Undead have\n+10 Attack this game, wherever\nthey are. <i>(18 left!)</i>",
+      "text": "[x]<b>Mission:</b> Once 15 friendly\nminions die, your Undead have\n+10 Attack this game, wherever\nthey are. <i>(15 left!)</i>",
       "type": "MINION"
     },
     {
@@ -1831,6 +1855,32 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
+      "artist": "Topdog Entertainment",
+      "attack": 3,
+      "battlegroundsPremiumDbfId": 120690,
+      "battlegroundsRelatedCard": 120940,
+      "cardClass": "SHAMAN",
+      "cost": 0,
+      "dbfId": 120689,
+      "health": 3,
+      "id": "BG32_336",
+      "isBattlegroundsPoolMinion": true,
+      "mechanics": [
+        "BATTLECRY",
+        "DEATHRATTLE",
+        "TAUNT"
+      ],
+      "name": "Gormling Gourmet",
+      "race": "MURLOC",
+      "races": [
+        "MURLOC"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 3,
+      "text": "<b>Taunt</b>\n<b>Battlecry and Deathrattle:</b> Get a Seafood Stew.",
+      "type": "MINION"
+    },
+    {
       "attack": 5,
       "battlegroundsPremiumDbfId": 135243,
       "cardClass": "DEATHKNIGHT",
@@ -1877,30 +1927,6 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 4,
-      "battlegroundsPremiumDbfId": 135474,
-      "battlegroundsRelatedCard": 66458,
-      "cardClass": "SHAMAN",
-      "collectionText": "[x]<b>Mission:</b> Once this takes\n{1} damage, get a Big\nBrann Play. <i>(Done!)</i>",
-      "cost": 0,
-      "dbfId": 135473,
-      "health": 6,
-      "id": "BG37_863",
-      "isBattlegroundsPoolMinion": true,
-      "mechanics": [
-        "TRIGGER_VISUAL"
-      ],
-      "name": "Greymist Infiltrator",
-      "race": "MURLOC",
-      "races": [
-        "MURLOC"
-      ],
-      "set": "BATTLEGROUNDS",
-      "techLevel": 3,
-      "text": "[x]<b>Mission:</b> Once this takes\n20 damage, get a Big\nBrann Play. <i>(20 left!)</i>",
-      "type": "MINION"
-    },
-    {
       "attack": 2,
       "battlegroundsPremiumDbfId": 95266,
       "battlegroundsRelatedCard": 100153,
@@ -1924,16 +1950,17 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 4,
+      "attack": 3,
       "battlegroundsPremiumDbfId": 134528,
       "cardClass": "WARLOCK",
-      "collectionText": "[x]<b><b>Taunt</b>,</b> <b>Resilient</b>\n<b>Mission:</b> Once this is attacked\n{1} times, get a random\nGolden Demon. <i>(Done!)</i>",
       "cost": 0,
       "dbfId": 134527,
-      "health": 6,
+      "health": 5,
       "id": "BG37_008",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
+        "KEYWORD_RESILIENT",
         "TAUNT",
         "TRIGGER_VISUAL"
       ],
@@ -1993,7 +2020,6 @@ window.QUICK_TRACK_DATA = {
       "attack": 3,
       "battlegroundsPremiumDbfId": 105436,
       "cardClass": "NEUTRAL",
-      "collectionText": "[x]After the first time this\nis sold, <b>Pass</b> it.\n<i>(Has been sold.)</i>",
       "cost": 0,
       "dbfId": 105435,
       "health": 4,
@@ -2088,31 +2114,6 @@ window.QUICK_TRACK_DATA = {
       "targetingArrowText": "Choose a card to discard.",
       "techLevel": 3,
       "text": "<b>Activate (0):</b> Discard a card to get 3 <b><b>Blood Gems</b>.</b>",
-      "type": "MINION"
-    },
-    {
-      "attack": 4,
-      "battlegroundsPremiumDbfId": 62231,
-      "cardClass": "HUNTER",
-      "cost": 0,
-      "dbfId": 62230,
-      "health": 3,
-      "id": "BGS_078",
-      "isBattlegroundsPoolMinion": true,
-      "mechanics": [
-        "BACON_RALLY"
-      ],
-      "name": "Monstrous Macaw",
-      "race": "BEAST",
-      "races": [
-        "BEAST"
-      ],
-      "referencedTags": [
-        "DEATHRATTLE"
-      ],
-      "set": "BATTLEGROUNDS",
-      "techLevel": 3,
-      "text": "[x]<b>Rally:</b> Trigger your\nleft-most <b>Deathrattle</b>\n  <i>(except this minion's)</i>.",
       "type": "MINION"
     },
     {
@@ -2260,29 +2261,6 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 1,
-      "battlegroundsPremiumDbfId": 134548,
-      "battlegroundsRelatedCard": 108432,
-      "cardClass": "PALADIN",
-      "cost": 0,
-      "dbfId": 134547,
-      "health": 1,
-      "id": "BG37_018",
-      "isBattlegroundsPoolMinion": true,
-      "mechanics": [
-        "TRIGGER_VISUAL"
-      ],
-      "name": "Prototype Builder",
-      "race": "MECHANICAL",
-      "races": [
-        "MECHANICAL"
-      ],
-      "set": "BATTLEGROUNDS",
-      "techLevel": 3,
-      "text": "[x]Once you have space each\ncombat, summon an Ancestral\nAutomaton. Give it this\n   minion's <b><b>Bonus Keyword</b>s</b>.",
-      "type": "MINION"
-    },
-    {
       "attack": 4,
       "battlegroundsPremiumDbfId": 105649,
       "cardClass": "SHAMAN",
@@ -2328,9 +2306,9 @@ window.QUICK_TRACK_DATA = {
         "DRAGON"
       ],
       "set": "BATTLEGROUNDS",
-      "targetingArrowText": "Cast 'Echoing Roar' on a Dragon.",
+      "targetingArrowText": "Cast 'Echoing Roar' on a friendly minion.",
       "techLevel": 3,
-      "text": "[x]<b>Battlecry:</b> Cast Echoing\nRoar on a friendly Dragon.",
+      "text": "[x]<b>Battlecry:</b> Cast Echoing\nRoar on a friendly minion.",
       "type": "MINION"
     },
     {
@@ -2353,29 +2331,6 @@ window.QUICK_TRACK_DATA = {
       "set": "BATTLEGROUNDS",
       "techLevel": 3,
       "text": "[x]When you sell this, <b>Refresh</b>\nthe Tavern with two extra\n<b>Bounties</b> that cost (1).",
-      "type": "MINION"
-    },
-    {
-      "attack": 2,
-      "battlegroundsPremiumDbfId": 136345,
-      "battlegroundsRelatedCard": 132156,
-      "cardClass": "PRIEST",
-      "cost": 0,
-      "dbfId": 136344,
-      "health": 4,
-      "id": "BG37_521",
-      "isBattlegroundsPoolMinion": true,
-      "mechanics": [
-        "BACON_RALLY"
-      ],
-      "name": "Sickly Ooze",
-      "race": "ABERRATION",
-      "races": [
-        "ABERRATION"
-      ],
-      "set": "BATTLEGROUNDS",
-      "techLevel": 3,
-      "text": "<b>Rally:</b> Get a Growing Ooze.",
       "type": "MINION"
     },
     {
@@ -2430,13 +2385,12 @@ window.QUICK_TRACK_DATA = {
     },
     {
       "artist": "Anna Perci",
-      "attack": 2,
+      "attack": 3,
       "battlegroundsPremiumDbfId": 119995,
       "cardClass": "ROGUE",
-      "collectionText": "[x]At the end of your turn, give\nadjacent minions +{0}/+{1}.\nRepeat for each friendly\nGolden minion.",
       "cost": 0,
       "dbfId": 119994,
-      "health": 4,
+      "health": 5,
       "id": "BG32_235",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -2453,16 +2407,16 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 3,
+      "attack": 5,
       "battlegroundsPremiumDbfId": 134586,
       "cardClass": "DRUID",
-      "collectionText": "[x]<b>Mission:</b> Once {1} spells are\ncast on this, your <b>Blood Gems</b>\ngive an extra +{2}/+{3}\nthis game. <i>(Done!)</i>",
       "cost": 0,
       "dbfId": 134585,
-      "health": 3,
+      "health": 6,
       "id": "BG37_037",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "TRIGGER_VISUAL"
       ],
       "name": "Tenacious Thorn-witch",
@@ -2475,7 +2429,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 3,
-      "text": "[x]<b>Mission:</b> Once 8 spells are\ncast on this, your <b>Blood Gems</b>\ngive an extra +2/+3\nthis game. <i>(8 left!)</i>",
+      "text": "[x]<b>Mission:</b> Once 8 spells are\ncast on this, your <b>Blood Gems</b>\ngive an extra +2/+2\nthis game. <i>(8 left!)</i>",
       "type": "MINION"
     },
     {
@@ -2485,7 +2439,6 @@ window.QUICK_TRACK_DATA = {
         "ROGUE",
         "WARRIOR"
       ],
-      "collectionText": "[x]Whenever you cast a\nTavern spell, give your\nminions +{0}/+{1}.",
       "cost": 0,
       "dbfId": 103676,
       "elite": true,
@@ -2541,13 +2494,13 @@ window.QUICK_TRACK_DATA = {
         "HUNTER",
         "ROGUE"
       ],
-      "collectionText": "[x]<b>Mission:</b> Once this deals\n{1} damage, get a Golden\nTouch. <i>(Done!)</i>",
       "cost": 0,
       "dbfId": 132987,
       "health": 5,
       "id": "BG36_763",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "TRIGGER_VISUAL"
       ],
       "name": "Treasure Parrot",
@@ -2558,7 +2511,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 3,
-      "text": "[x]<b>Mission:</b> Once this deals\n35 damage, get a Golden\nTouch. <i>(35 left!)</i>",
+      "text": "[x]<b>Mission:</b> Once this deals\n30 damage, get a Golden\nTouch. <i>(30 left!)</i>",
       "type": "MINION"
     },
     {
@@ -2606,11 +2559,11 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 3,
-      "text": "[x]After you discard a card,\n<b>Pass</b> a plain copy of it.\n<i>(Once per turn.)</i>",
+      "text": "[x]After you discard a non-\n<b><b>Timewarp</b>ed</b> card,\n<b>Pass</b> a plain copy of it.\n<i>(Once per turn.)</i>",
       "type": "MINION"
     },
     {
-      "attack": 5,
+      "attack": 3,
       "battlegroundsPremiumDbfId": 126170,
       "cardClass": "MAGE",
       "cost": 0,
@@ -2631,7 +2584,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 3,
-      "text": "[x]<b>Deathrattle:</b> After the Tavern\nis <b>Refreshed</b> this game,\ngive a random minion\nin it +4/+4.",
+      "text": "[x]<b>Deathrattle:</b> After the Tavern\nis <b>Refreshed</b> this game,\ngive a random minion\nin it +6/+6.",
       "type": "MINION"
     },
     {
@@ -2682,6 +2635,25 @@ window.QUICK_TRACK_DATA = {
     },
     {
       "attack": 6,
+      "battlegroundsPremiumDbfId": 133456,
+      "cardClass": "MAGE",
+      "cost": 0,
+      "dbfId": 133455,
+      "health": 6,
+      "id": "BG36_181",
+      "isBattlegroundsPoolMinion": true,
+      "name": "Air Baller",
+      "race": "ELEMENTAL",
+      "races": [
+        "ELEMENTAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 4,
+      "text": "When you sell this, give\nyour minions +2/+2.\nImprove your future\nBallers.",
+      "type": "MINION"
+    },
+    {
+      "attack": 6,
       "battlegroundsPremiumDbfId": 135941,
       "cardClass": "SHAMAN",
       "cost": 0,
@@ -2727,7 +2699,7 @@ window.QUICK_TRACK_DATA = {
     },
     {
       "artist": "Joseph Weston",
-      "attack": 4,
+      "attack": 8,
       "battlegroundsPremiumDbfId": 121688,
       "cardClass": "WARLOCK",
       "cost": 0,
@@ -2745,31 +2717,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 4,
-      "text": "[x]After your hero takes\ndamage, rewind it and\ngive minions in the Tavern\n+1/+2 this turn.",
-      "type": "MINION"
-    },
-    {
-      "attack": 2,
-      "battlegroundsPremiumDbfId": 120026,
-      "battlegroundsRelatedCard": 108432,
-      "cardClass": "PALADIN",
-      "cost": 0,
-      "dbfId": 120025,
-      "health": 2,
-      "id": "BG32_172",
-      "isBattlegroundsPoolMinion": true,
-      "mechanics": [
-        "DEATHRATTLE",
-        "MAGNETIC"
-      ],
-      "name": "Auto Assembler",
-      "race": "MECHANICAL",
-      "races": [
-        "MECHANICAL"
-      ],
-      "set": "BATTLEGROUNDS",
-      "techLevel": 4,
-      "text": "[x]<b>Magnetic</b>\n<b>Deathrattle:</b> Summon an\n  Ancestral Automaton.",
+      "text": "[x]After your hero takes\ndamage, rewind it and\ngive minions in the Tavern\n+1/+1 this turn.",
       "type": "MINION"
     },
     {
@@ -2957,13 +2905,13 @@ window.QUICK_TRACK_DATA = {
       "battlegroundsPremiumDbfId": 135873,
       "battlegroundsRelatedCard": 101280,
       "cardClass": "MAGE",
-      "collectionText": "[x]<b>Mission:</b> Once friendly\nminions gain <b><b>Bonus Keyword</b>s</b>\n{1} times, get an Elemental of\nSurprise. <i>(Done!)</i>",
       "cost": 0,
       "dbfId": 135872,
       "health": 7,
       "id": "BG37_886",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "TRIGGER_VISUAL"
       ],
       "name": "Crafty Cookfire",
@@ -3042,6 +2990,29 @@ window.QUICK_TRACK_DATA = {
       "set": "BATTLEGROUNDS",
       "techLevel": 4,
       "text": "Whenever you discard a card, give this and your <b>Deity</b> +4/+4.",
+      "type": "MINION"
+    },
+    {
+      "attack": 5,
+      "battlegroundsPremiumDbfId": 134582,
+      "cardClass": "DRUID",
+      "cost": 0,
+      "dbfId": 134581,
+      "health": 5,
+      "id": "BG37_035",
+      "isBattlegroundsPoolMinion": true,
+      "name": "Dauntless Adventurer",
+      "race": "QUILBOAR",
+      "races": [
+        "QUILBOAR"
+      ],
+      "referencedTags": [
+        "BACON_ACTIVATE_TOOLTIP",
+        "BACON_BLOOD_GEM_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 4,
+      "text": "[x]<b>Activate (1):</b> This plays 2\n<b>Blood Gems</b> on another minion.\n<i>(Improved by each different <b>Bonus\nKeyword</b> in your warband!)</i>",
       "type": "MINION"
     },
     {
@@ -3171,7 +3142,6 @@ window.QUICK_TRACK_DATA = {
       "attack": 4,
       "battlegroundsPremiumDbfId": 132184,
       "cardClass": "PRIEST",
-      "collectionText": "[x]When you sell this, get 2\nrandom Aberrations.\nWhen you play or <b>Pass</b> one,\ndiscard the other.",
       "cost": 0,
       "dbfId": 132182,
       "health": 2,
@@ -3267,32 +3237,6 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "artist": "Topdog Entertainment",
-      "attack": 4,
-      "battlegroundsPremiumDbfId": 120690,
-      "battlegroundsRelatedCard": 120940,
-      "cardClass": "SHAMAN",
-      "cost": 0,
-      "dbfId": 120689,
-      "health": 3,
-      "id": "BG32_336",
-      "isBattlegroundsPoolMinion": true,
-      "mechanics": [
-        "BATTLECRY",
-        "DEATHRATTLE",
-        "TAUNT"
-      ],
-      "name": "Gormling Gourmet",
-      "race": "MURLOC",
-      "races": [
-        "MURLOC"
-      ],
-      "set": "BATTLEGROUNDS",
-      "techLevel": 4,
-      "text": "<b>Taunt</b>\n<b>Battlecry and Deathrattle:</b> Get a Seafood Stew.",
-      "type": "MINION"
-    },
-    {
       "attack": 2,
       "battlegroundsPremiumDbfId": 104962,
       "cardClass": "DEATHKNIGHT",
@@ -3336,6 +3280,30 @@ window.QUICK_TRACK_DATA = {
       "set": "BATTLEGROUNDS",
       "techLevel": 4,
       "text": "<b>Rally:</b> Get a Goldrinn's Blessing.",
+      "type": "MINION"
+    },
+    {
+      "attack": 5,
+      "battlegroundsPremiumDbfId": 135474,
+      "battlegroundsRelatedCard": 66458,
+      "cardClass": "SHAMAN",
+      "cost": 0,
+      "dbfId": 135473,
+      "health": 6,
+      "id": "BG37_863",
+      "isBattlegroundsPoolMinion": true,
+      "mechanics": [
+        "BACON_MISSION",
+        "TRIGGER_VISUAL"
+      ],
+      "name": "Greymist Infiltrator",
+      "race": "MURLOC",
+      "races": [
+        "MURLOC"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 4,
+      "text": "[x]<b>Mission:</b> Once this deals\n15 damage, get a Big\nBrann Play. <i>(15 left!)</i>",
       "type": "MINION"
     },
     {
@@ -3478,11 +3446,35 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
+      "artist": "Gabriel Lopes",
+      "attack": 4,
+      "battlegroundsPremiumDbfId": 130295,
+      "battlegroundsRelatedCard": 130311,
+      "cardClass": "MAGE",
+      "cost": 0,
+      "dbfId": 130294,
+      "health": 6,
+      "id": "BG35_881",
+      "isBattlegroundsPoolMinion": true,
+      "mechanics": [
+        "BATTLECRY",
+        "DEATHRATTLE"
+      ],
+      "name": "Leyline Surfacer",
+      "race": "ELEMENTAL",
+      "races": [
+        "ELEMENTAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 4,
+      "text": "<b>Battlecry and Deathrattle:</b> Get an Arcane Absorption.",
+      "type": "MINION"
+    },
+    {
       "artist": "Ivan Fomin",
       "attack": 3,
       "battlegroundsPremiumDbfId": 99012,
       "cardClass": "ROGUE",
-      "collectionText": "[x]<b>Battlecry:</b> Give a Pirate\n+{0}/+{1}. <i>(Improved by\neach Gold you spent\nthis turn!)</i>",
       "cost": 0,
       "dbfId": 99011,
       "health": 4,
@@ -3605,11 +3597,35 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
+      "attack": 4,
+      "battlegroundsPremiumDbfId": 62231,
+      "cardClass": "HUNTER",
+      "cost": 0,
+      "dbfId": 62230,
+      "health": 3,
+      "id": "BGS_078",
+      "isBattlegroundsPoolMinion": true,
+      "mechanics": [
+        "BACON_RALLY"
+      ],
+      "name": "Monstrous Macaw",
+      "race": "BEAST",
+      "races": [
+        "BEAST"
+      ],
+      "referencedTags": [
+        "DEATHRATTLE"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 4,
+      "text": "[x]<b>Rally:</b> Trigger your\nleft-most <b>Deathrattle</b>\n  <i>(except this minion's)</i>.",
+      "type": "MINION"
+    },
+    {
       "artist": "Ivo Campelo da Silva",
       "attack": 4,
       "battlegroundsPremiumDbfId": 136592,
       "cardClass": "DEATHKNIGHT",
-      "collectionText": "[x]Whenever you cast a spell\non this, summon a 1/1\nSkeleton. <i>({0} left!)</i>",
       "cost": 0,
       "dbfId": 136591,
       "health": 4,
@@ -3675,12 +3691,12 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 4,
+      "attack": 6,
       "battlegroundsPremiumDbfId": 126452,
       "cardClass": "DEATHKNIGHT",
       "cost": 0,
       "dbfId": 126451,
-      "health": 2,
+      "health": 3,
       "id": "BG34_690",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -3693,7 +3709,30 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 4,
-      "text": "[x]<b>Deathrattle:</b> Your Undead have\n+2 Attack this game, wherever\nthey are. <i>(+4 if triggered\noutside combat!)</i>",
+      "text": "[x]<b>Deathrattle:</b> Your Undead have\n+3 Attack this game, wherever\nthey are. <i>(+6 if triggered\noutside combat!)</i>",
+      "type": "MINION"
+    },
+    {
+      "attack": 2,
+      "battlegroundsPremiumDbfId": 134548,
+      "battlegroundsRelatedCard": 108432,
+      "cardClass": "PALADIN",
+      "cost": 0,
+      "dbfId": 134547,
+      "health": 6,
+      "id": "BG37_018",
+      "isBattlegroundsPoolMinion": true,
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "name": "Prototype Builder",
+      "race": "MECHANICAL",
+      "races": [
+        "MECHANICAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 4,
+      "text": "[x]Once you have space each\ncombat, summon an Ancestral\nAutomaton. Give it this\n   minion's <b><b>Bonus Keyword</b>s</b>.",
       "type": "MINION"
     },
     {
@@ -3836,7 +3875,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 4,
-      "text": "[x]Whenever you would summon\nan excess minion, give your\nhighest-Health minion\n+10/+10.",
+      "text": "[x]Whenever you would summon\nan excess minion, give your\nhighest-Health minion\n+12/+12.",
       "type": "MINION"
     },
     {
@@ -3913,6 +3952,29 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
+      "attack": 4,
+      "battlegroundsPremiumDbfId": 136345,
+      "battlegroundsRelatedCard": 132156,
+      "cardClass": "PRIEST",
+      "cost": 0,
+      "dbfId": 136344,
+      "health": 6,
+      "id": "BG37_521",
+      "isBattlegroundsPoolMinion": true,
+      "mechanics": [
+        "BACON_RALLY"
+      ],
+      "name": "Sickly Ooze",
+      "race": "ABERRATION",
+      "races": [
+        "ABERRATION"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 4,
+      "text": "<b>Rally:</b> Get a Growing Ooze.",
+      "type": "MINION"
+    },
+    {
       "attack": 3,
       "battlegroundsPremiumDbfId": 95287,
       "cardClass": "NEUTRAL",
@@ -3927,9 +3989,13 @@ window.QUICK_TRACK_DATA = {
         "WINDFURY"
       ],
       "name": "Sin'dorei Straight Shot",
+      "referencedTags": [
+        "KEYWORD_RESILIENT",
+        "TAUNT"
+      ],
       "set": "BATTLEGROUNDS",
       "techLevel": 4,
-      "text": "<b><b>Divine Shield</b>, <b>Windfury</b>\nRally:</b> Remove all\n<b><b>Bonus Keyword</b>s</b> from the target.",
+      "text": "<b><b>Divine Shield</b>, Windfury</b>\n<b>Rally:</b> Remove <b>Taunt</b>,\n<b>Reborn</b>, and <b>Resilient</b> from the target.",
       "type": "MINION"
     },
     {
@@ -3952,25 +4018,6 @@ window.QUICK_TRACK_DATA = {
       "set": "BATTLEGROUNDS",
       "techLevel": 4,
       "text": "<b>Battlecry:</b> Get a random Elemental.",
-      "type": "MINION"
-    },
-    {
-      "attack": 3,
-      "battlegroundsPremiumDbfId": 136054,
-      "cardClass": "NEUTRAL",
-      "cost": 0,
-      "dbfId": 136053,
-      "health": 5,
-      "id": "BG37_312",
-      "isBattlegroundsPoolMinion": true,
-      "name": "Temple Keeper",
-      "referencedTags": [
-        "BACON_ACTIVATE_TOOLTIP"
-      ],
-      "set": "BATTLEGROUNDS",
-      "targetingArrowText": "Give Bonus Keywords until next turn.",
-      "techLevel": 4,
-      "text": "[x]<b>Activate (0):</b> Give\nanother minion 2 random\n<b><b>Bonus Keyword</b>s</b> until\nnext turn.",
       "type": "MINION"
     },
     {
@@ -4221,31 +4268,6 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 4,
-      "battlegroundsPremiumDbfId": 134582,
-      "cardClass": "DRUID",
-      "cost": 0,
-      "dbfId": 134581,
-      "health": 4,
-      "id": "BG37_035",
-      "isBattlegroundsPoolMinion": true,
-      "mechanics": [
-        "BATTLECRY"
-      ],
-      "name": "Dauntless Adventurer",
-      "race": "QUILBOAR",
-      "races": [
-        "QUILBOAR"
-      ],
-      "referencedTags": [
-        "BACON_BLOOD_GEM_TOOLTIP"
-      ],
-      "set": "BATTLEGROUNDS",
-      "techLevel": 5,
-      "text": "[x]<b>Battlecry:</b> This plays 2 <b>Blood\nGems</b> on a friendly Quilboar.\n<i>(Improved by each different <b>Bonus\nKeyword</b> in your warband!)</i>",
-      "type": "MINION"
-    },
-    {
       "attack": 3,
       "battlegroundsPremiumDbfId": 135917,
       "cardClass": "PALADIN",
@@ -4273,7 +4295,7 @@ window.QUICK_TRACK_DATA = {
     },
     {
       "artist": "TOPDOG Entertainment",
-      "attack": 5,
+      "attack": 4,
       "battlegroundsPremiumDbfId": 132902,
       "cardClass": "WARLOCK",
       "cost": 0,
@@ -4291,7 +4313,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "Whenever you cast a spell on this, give minions in the Tavern +1/+1 this game.",
+      "text": "Whenever you cast a spell on this, give minions in the Tavern +1/+2 this game.",
       "type": "MINION"
     },
     {
@@ -4362,7 +4384,7 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 6,
+      "attack": 8,
       "battlegroundsPremiumDbfId": 136347,
       "cardClass": "NEUTRAL",
       "cost": 0,
@@ -4376,7 +4398,7 @@ window.QUICK_TRACK_DATA = {
       "name": "Eclectic Musician",
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "At the end of your turn, give a friendly minion of each type +3/+3 and improve this.",
+      "text": "At the end of your turn, give a friendly minion of each type +4/+3 and improve this.",
       "type": "MINION"
     },
     {
@@ -4449,7 +4471,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "[x]Whenever you buy a card\nthat costs (2) or less, give\n  your Pirates +4/+4.",
+      "text": "[x]Whenever you buy a card\nthat costs (2) or less, give\n  your Pirates +5/+5.",
       "type": "MINION"
     },
     {
@@ -4660,7 +4682,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "[x]After you trigger a <b>Battlecry</b>,\ngive your Dragons +2/+2.",
+      "text": "[x]After you trigger a <b>Battlecry</b>,\ngive your Dragons +3/+3.",
       "type": "MINION"
     },
     {
@@ -4729,7 +4751,6 @@ window.QUICK_TRACK_DATA = {
       "attack": 10,
       "battlegroundsPremiumDbfId": 136113,
       "cardClass": "HUNTER",
-      "collectionText": "[x]<b>Mission:</b> Once this deals\n{1} damage, get a random\n  Tier 7 minion. <i>(Done!)</i>",
       "cost": 0,
       "dbfId": 136112,
       "elite": true,
@@ -4737,6 +4758,7 @@ window.QUICK_TRACK_DATA = {
       "id": "BG37_324",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "BACON_MISSION",
         "TRIGGER_VISUAL"
       ],
       "name": "Loti, Devilsaur Form",
@@ -4746,7 +4768,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "[x]<b>Mission:</b> Once this deals\n60 damage, get a random\n  Tier 7 minion. <i>(60 left!)</i>",
+      "text": "[x]<b>Mission:</b> Once this deals\n40 damage, get a random\n  Tier 7 minion. <i>(40 left!)</i>",
       "type": "MINION"
     },
     {
@@ -4756,7 +4778,7 @@ window.QUICK_TRACK_DATA = {
       "cardClass": "HUNTER",
       "cost": 0,
       "dbfId": 130711,
-      "health": 8,
+      "health": 9,
       "id": "BG35_602",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -4769,7 +4791,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "Whenever you summon a Beast, give it +2 Attack and improve this permanently.",
+      "text": "Whenever you summon a Beast, give it +3 Attack and improve this permanently.",
       "type": "MINION"
     },
     {
@@ -4837,7 +4859,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "[x]At the end of your turn,\ngive your Dragons +2/+2\nand improve this.",
+      "text": "[x]At the end of your turn,\ngive your Dragons +2/+1\nand improve this.",
       "type": "MINION"
     },
     {
@@ -4850,6 +4872,7 @@ window.QUICK_TRACK_DATA = {
       "id": "BG37_006",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "KEYWORD_RESILIENT",
         "TRIGGER_VISUAL"
       ],
       "name": "Nonchalant Napper",
@@ -4959,12 +4982,12 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 4,
+      "attack": 3,
       "battlegroundsPremiumDbfId": 136111,
       "cardClass": "HUNTER",
       "cost": 0,
       "dbfId": 136110,
-      "health": 8,
+      "health": 9,
       "id": "BG37_323",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -4977,7 +5000,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "<b>Avenge (4):</b> Your Tavern spells give an extra +1/+2 this game.",
+      "text": "<b>Avenge (3):</b> Your Tavern spells give an extra +2/+1 this game.",
       "type": "MINION"
     },
     {
@@ -5123,7 +5146,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "[x]Whenever a friendly\n<b>Deathrattle</b> minion dies, your\nUndead have +2 Attack this\n       game <i>(wherever they are)</i>.   ",
+      "text": "[x]Whenever a friendly\n<b>Deathrattle</b> minion dies, your\nUndead have +3 Attack this\n       game <i>(wherever they are)</i>.   ",
       "type": "MINION"
     },
     {
@@ -5246,6 +5269,25 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
+      "attack": 6,
+      "battlegroundsPremiumDbfId": 136054,
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 136053,
+      "health": 8,
+      "id": "BG37_312",
+      "isBattlegroundsPoolMinion": true,
+      "name": "Temple Keeper",
+      "referencedTags": [
+        "BACON_ACTIVATE_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "targetingArrowText": "Give Bonus Keywords until next turn.",
+      "techLevel": 5,
+      "text": "[x]<b>Activate (0):</b> Give\nanother minion 2 random\n<b><b>Bonus Keyword</b>s</b> until\nnext turn.",
+      "type": "MINION"
+    },
+    {
       "attack": 3,
       "battlegroundsPremiumDbfId": 114487,
       "cardClass": "DRUID",
@@ -5309,7 +5351,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "[x]Whenever you summon an\nUndead, gain +2/+2\npermanently. <i>(+6/+6\nif it doesn't fit!)</i>",
+      "text": "[x]Whenever you summon an\nUndead, gain +3/+3\npermanently. <i>(+9/+9\nif it doesn't fit!)</i>",
       "type": "MINION"
     },
     {
@@ -5338,12 +5380,12 @@ window.QUICK_TRACK_DATA = {
     },
     {
       "artist": "Ira Fidler",
-      "attack": 7,
+      "attack": 5,
       "battlegroundsPremiumDbfId": 130082,
       "cardClass": "WARLOCK",
       "cost": 0,
       "dbfId": 130078,
-      "health": 7,
+      "health": 5,
       "id": "BG35_152",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -5356,11 +5398,11 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "[x]<b>Battlecry:</b> Give minions in\nthe Tavern from Tier 3\nand below +3/+3\nthis game.",
+      "text": "[x]<b>Battlecry:</b> Give minions in\nthe Tavern from Tier 3\nand below +5/+5\nthis game.",
       "type": "MINION"
     },
     {
-      "attack": 5,
+      "attack": 6,
       "battlegroundsPremiumDbfId": 134580,
       "cardClass": "DRUID",
       "cost": 0,
@@ -5381,7 +5423,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "[x]Whenever a friendly minion\ngains a <b>Bonus Keyword</b>, this\nplays 2 <b>Blood Gems</b> on\nall your minions.",
+      "text": "[x]Whenever a friendly minion\ngains a <b>Bonus Keyword</b>, this\nplays 2 <b>Blood Gems</b> on\nyour other minions.",
       "type": "MINION"
     },
     {
@@ -5390,7 +5432,7 @@ window.QUICK_TRACK_DATA = {
       "cardClass": "MAGE",
       "cost": 0,
       "dbfId": 135215,
-      "health": 8,
+      "health": 9,
       "id": "BG37_883",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -5403,7 +5445,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 5,
-      "text": "[x]At the end of your turn, give\nyour Elementals +3/+3.\nRepeat for each different <b>Bonus\nKeyword</b> in your warband.",
+      "text": "[x]At the end of your turn, give\nyour Elementals +4/+3.\nRepeat for each different <b>Bonus\nKeyword</b> in your warband.",
       "type": "MINION"
     },
     {
@@ -5542,7 +5584,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 6,
-      "text": "Whenever you would summon an excess minion, give your minions +2/+2 permanently.",
+      "text": "Whenever you would summon an excess minion, give your minions +3/+2 permanently.",
       "type": "MINION"
     },
     {
@@ -5645,7 +5687,7 @@ window.QUICK_TRACK_DATA = {
       "cardClass": "DRUID",
       "cost": 0,
       "dbfId": 130149,
-      "health": 5,
+      "health": 8,
       "id": "BG35_431",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -5662,16 +5704,16 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 6,
-      "text": "[x]<b>Windfury</b>. At the end of your\nturn, this plays a <b>Blood Gem</b> on\nyour minions. Repeat for each\n    <b>Bonus Keyword</b> this has.",
+      "text": "[x]<b>Windfury</b>. At the end of your turn,\nthis plays a <b>Blood Gem</b> on your\n other minions. Repeat for each\n    <b>Bonus Keyword</b> this has.",
       "type": "MINION"
     },
     {
-      "attack": 9,
+      "attack": 12,
       "battlegroundsPremiumDbfId": 136130,
       "cardClass": "HUNTER",
       "cost": 0,
       "dbfId": 136129,
-      "health": 9,
+      "health": 8,
       "id": "BG37_328",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -5684,7 +5726,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 6,
-      "text": "Whenever you cast a spell on this, give your Beasts +2/+2 this game <i>(wherever they are).</i>",
+      "text": "Whenever you cast a spell on this, give your Beasts +3/+3 this game <i>(wherever they are).</i>",
       "type": "MINION"
     },
     {
@@ -5783,13 +5825,13 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 5,
+      "attack": 6,
       "battlegroundsPremiumDbfId": 59956,
       "cardClass": "HUNTER",
       "cost": 0,
       "dbfId": 59955,
       "elite": true,
-      "health": 5,
+      "health": 6,
       "id": "BGS_018",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -5802,7 +5844,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 6,
-      "text": "[x]<b>Deathrattle:</b> Your Beasts\nhave +5/+5 this game\n<i>(wherever they are)</i>.",
+      "text": "[x]<b>Deathrattle:</b> Your Beasts\nhave +6/+6 this game\n<i>(wherever they are)</i>.",
       "type": "MINION"
     },
     {
@@ -5832,7 +5874,7 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 8,
+      "attack": 9,
       "battlegroundsPremiumDbfId": 134540,
       "cardClass": "MAGE",
       "cost": 0,
@@ -5850,7 +5892,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 6,
-      "text": "[x]<b>Deathrattle:</b> Give your\nElementals +2/+2.\n<i>(Improved by each Elemental\n  you played this game!)</i>",
+      "text": "[x]<b>Deathrattle:</b> Give your\nElementals +3/+2.\n<i>(Improved by each Elemental\n  you played this game!)</i>",
       "type": "MINION"
     },
     {
@@ -5875,7 +5917,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 6,
-      "text": "After a friendly minion loses <b>Divine Shield</b>, your Tavern spells give an extra +1 Attack this game.",
+      "text": "After a friendly minion loses <b>Divine Shield</b>, your Tavern spells give an extra +2 Attack this game.",
       "type": "MINION"
     },
     {
@@ -6022,13 +6064,13 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     },
     {
-      "attack": 4,
+      "attack": 6,
       "battlegroundsPremiumDbfId": 122517,
       "cardClass": "ROGUE",
       "cost": 0,
       "dbfId": 122516,
       "elite": true,
-      "health": 5,
+      "health": 10,
       "id": "BG33_823",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -6041,7 +6083,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 6,
-      "text": "[x]After you spend\n9 Gold, get a random\n<b>Bounty</b>. <i>(9 Gold left!)</i>",
+      "text": "[x]After you spend\n10 Gold, get a random\n<b>Bounty</b>. <i>(10 Gold left!)</i>",
       "type": "MINION"
     },
     {
@@ -6055,6 +6097,7 @@ window.QUICK_TRACK_DATA = {
       "id": "BG37_173",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
+        "DIVINE_SHIELD",
         "TRIGGER_VISUAL"
       ],
       "name": "Surging Sanctifier",
@@ -6064,17 +6107,17 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 6,
-      "text": "After you cast a spell on this, cast Sanctify.",
+      "text": "<b>Divine Shield</b>\nAfter you cast a spell on this, cast Sanctify.",
       "type": "MINION"
     },
     {
-      "attack": 6,
+      "attack": 10,
       "battlegroundsPremiumDbfId": 131717,
       "cardClass": "PRIEST",
       "cost": 0,
       "dbfId": 131716,
       "elite": true,
-      "health": 8,
+      "health": 10,
       "id": "BG36_109",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -6087,7 +6130,7 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 6,
-      "text": "Whenever a card is added to your hand, give your <b>Deity</b> +4/+5.",
+      "text": "Whenever a card is added to your hand, give your <b>Deity</b> +5/+5.",
       "type": "MINION"
     },
     {
@@ -6454,7 +6497,6 @@ window.QUICK_TRACK_DATA = {
       "attack": 15,
       "battlegroundsPremiumDbfId": 127114,
       "cardClass": "HUNTER",
-      "collectionText": "[x]After you summon a different\nminion in combat, give it double\nthis minion's maximum stats.\n<i>({0} left!)</i>",
       "cost": 0,
       "dbfId": 127113,
       "health": 30,
@@ -6516,18 +6558,18 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 7,
-      "text": "[x]<b>Activate (0):</b> Give the next\nminion you buy this turn\n+20/+20 and double\nits stats.",
+      "text": "[x]<b>Activate (0):</b> Give the next\nminion you buy this turn\n+30/+30 and double\nits stats.",
       "type": "MINION"
     },
     {
       "artist": "Slawomir Maniak",
-      "attack": 10,
+      "attack": 8,
       "battlegroundsPremiumDbfId": 127110,
       "cardClass": "NEUTRAL",
       "cost": 0,
       "dbfId": 127109,
       "elite": true,
-      "health": 10,
+      "health": 8,
       "id": "BG34_320",
       "isBattlegroundsPoolMinion": true,
       "mechanics": [
@@ -6540,13 +6582,13 @@ window.QUICK_TRACK_DATA = {
       ],
       "set": "BATTLEGROUNDS",
       "techLevel": 7,
-      "text": "[x]<b>Rally:</b> Give a friendly\nminion of each type\n+10/+10 permanently\nand improve this.",
+      "text": "[x]<b>Rally:</b> Give a friendly\nminion of each type\n+8/+8 permanently\nand improve this.",
       "type": "MINION"
     }
   ],
   "meta": {
-    "count": 279,
-    "fetchedAt": "2026-12-04T17:13:43+00:00",
+    "count": 281,
+    "fetchedAt": "2026-12-22T14:28:29+00:00",
     "source": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json"
   }
 };
