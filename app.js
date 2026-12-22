@@ -1,7 +1,7 @@
 // Quick Track - Hearthstone Battlegrounds card browser
 // Plain JavaScript, no framework, no build step.
 //
-// Flow:  cards -> pick tribe sections -> filter by tier -> group by tier -> render
+// Flow:  cards -> pick tribe sections -> filter by tier and keyword -> group by tier -> render
 "use strict";
 
 // Card data comes from data/bg-cards.js (loaded by index.html before this file),
@@ -15,7 +15,7 @@
 // "NONE" is our own key for minions with no tribe.
 // ---------------------------------------------------------------------------
 
-const ANY = "any";        // tribe filter switched off
+const ANY = "any";        // tribe or keyword filter switched off
 const ALL_TYPE = "ALL";   // the "All" minion type (counts as every tribe in game)
 const NONE = "NONE";      // no tribe
 
@@ -109,6 +109,7 @@ const state = {
   tiers: [],      // every tier number in the data
   tier: "all",    // "all" or a tier number
   tribe: ANY,     // ANY or a tribe key
+  keyword: ANY,   // ANY or a keyword label from KEYWORDS (e.g. "Taunt")
   cardsById: new Map(),    // card id -> full card object, for the detail pop-out
   keywordsById: new Map(), // card id -> [keyword], worked out once at startup
 };
@@ -119,12 +120,20 @@ const state = {
 
 const byName = (a, b) => a.name.localeCompare(b.name);
 
+// One small test per filter, shared by buildView() and the keyword counts.
+function matchesTier(card) {
+  return state.tier === "all" || card.techLevel === state.tier;
+}
+
+function hasKeyword(card, label) {
+  return label === ANY || state.keywordsById.get(card.id).some((kw) => kw.label === label);
+}
+
 function buildView() {
   return sectionTribes().map((tribe) => {
     const cards = state.cards.filter(
       (card) =>
-        tribesOf(card).includes(tribe) &&
-        (state.tier === "all" || card.techLevel === state.tier)
+        tribesOf(card).includes(tribe) && matchesTier(card) && hasKeyword(card, state.keyword)
     );
 
     const byTier = new Map(); // tier number -> cards
@@ -198,8 +207,10 @@ function renderTribeSection({ tribe, count, tiers }) {
   box.append(heading);
 
   if (tiers.length === 0) {
+    // e.g. "No minions.", "No minions at tier 3.", "No minions at tier 3 with Taunt."
     const where = state.tier === "all" ? "" : ` at tier ${state.tier}`;
-    box.append(el("p", "empty", `No minions${where}.`));
+    const withKw = state.keyword === ANY ? "" : ` with ${state.keyword}`;
+    box.append(el("p", "empty", `No minions${where}${withKw}.`));
   } else {
     for (const tierGroup of tiers) box.append(renderTierGroup(tierGroup));
   }
@@ -210,6 +221,7 @@ function render() {
   cardPane.replaceChildren(...buildView().map(renderTribeSection));
   cardPane.scrollTop = 0;
   markOpenCard();
+  updateKeywordCounts();
 }
 
 // ---------------------------------------------------------------------------
@@ -273,6 +285,8 @@ document.addEventListener("keydown", (event) => {
 // Controls: one generic radio-group builder used by both side panes
 // ---------------------------------------------------------------------------
 
+// `label` is either plain text or a ready-made element (the keyword options
+// pass a chip plus a count).
 function renderRadioGroup(fieldset, name, options, current, onChange) {
   for (const { value, label } of options) {
     const option = el("label", "option");
@@ -282,8 +296,58 @@ function renderRadioGroup(fieldset, name, options, current, onChange) {
     radio.value = String(value);
     radio.checked = value === current;
     radio.addEventListener("change", () => onChange(value));
-    option.append(radio, el("span", null, label));
+    option.append(radio, typeof label === "string" ? el("span", null, label) : label);
     fieldset.append(option);
+  }
+}
+
+// Keyword filter (left pane): "All", then one heading per group, coloured like
+// that group's chips (so the headings double as the colour legend), with the
+// group's keywords A–Z under it. This is only the picker's order; chips on card
+// tiles keep the KEYWORDS order.
+const KEYWORD_GROUPS = [
+  { group: "combat",  label: "Combat" },
+  { group: "trigger", label: "Trigger" },
+  { group: "other",   label: "Other" },
+];
+
+const keywordCountEls = new Map(); // keyword label -> its "(n)" span, refreshed by render()
+
+function renderKeywordPicker() {
+  const fieldset = document.getElementById("keyword-picker");
+  const onChange = (value) => { state.keyword = value; render(); };
+
+  renderRadioGroup(fieldset, "keyword", [{ value: ANY, label: "All" }], state.keyword, onChange);
+
+  for (const { group, label } of KEYWORD_GROUPS) {
+    fieldset.append(el("p", `kw-group-title kw-${group}`, label));
+
+    const options = KEYWORDS
+      .filter((kw) => kw.group === group)
+      .sort((a, b) => a.label.localeCompare(b.label))
+      .map((kw) => {
+        const count = el("span", "count");
+        keywordCountEls.set(kw.label, count);
+        const content = el("span");
+        content.append(el("span", `kw kw-${group}`, kw.label), " ", count);
+        return { value: kw.label, label: content };
+      });
+
+    renderRadioGroup(fieldset, "keyword", options, state.keyword, onChange);
+  }
+}
+
+// Each keyword's count = how many minions you'd see if you picked it, given the
+// current tier and tribe. A dual-tribe minion counts once, even though it shows
+// in two tribe sections. Counts ignore the keyword choice itself; otherwise
+// every other keyword would read 0.
+function updateKeywordCounts() {
+  const tribes = sectionTribes();
+  const pool = state.cards.filter(
+    (card) => matchesTier(card) && tribesOf(card).some((t) => tribes.includes(t))
+  );
+  for (const [label, countEl] of keywordCountEls) {
+    countEl.textContent = `(${pool.filter((card) => hasKeyword(card, label)).length})`;
   }
 }
 
@@ -330,6 +394,7 @@ function init() {
   document.getElementById("meta").textContent = `${data.meta.count} minions · data from ${fetched}`;
 
   renderControls();
+  renderKeywordPicker();
   render();
 }
 

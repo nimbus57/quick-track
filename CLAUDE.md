@@ -77,15 +77,20 @@ Known issue: the script assumes `latest` redirects to a build-numbered URL, but 
 
 Modelled on the in-game card list: **three panes**.
 
-- **Left:** tier filter, single choice: All, or one tier. Also the keyword colour legend and
-  the data date.
+- **Left:** tier filter, single choice: All, or one tier. Under it the keyword filter, single
+  choice: All, or one keyword (`renderKeywordPicker()`, built from `KEYWORDS`). Keywords are
+  grouped under coloured Combat / Trigger / Other headings, which double as the chip colour
+  legend, A–Z within each group. Each keyword shows a count: minions you'd see if you picked it,
+  given the current tier and tribe (dual-tribe minions count once). Then the data date.
 - **Middle:** results, always grouped **tribe first, then tier**, a nested list. One box per
   tribe section, tier sub-groups inside it, cards A–Z within each tier.
 - **Right:** tribe filter, single choice: Any, one tribe, All-type, or No tribe.
 
-Flow in app.js: `cards → pick tribe sections → filter by tier → group by tier → render`.
+Flow in app.js: `cards → pick tribe sections → filter by tier and keyword → group by tier → render`.
 `buildView()` returns `[{ tribe, count, tiers: [{ tier, cards }] }]` and the render functions
-draw that. Both side panes use one generic `renderRadioGroup()`.
+draw that. All three filters use one generic `renderRadioGroup()` (an option's `label` may be
+text or an element). The per-filter tests `matchesTier()` / `hasKeyword()` are shared by
+`buildView()` and `updateKeywordCounts()`, which `render()` calls so counts follow the filters.
 
 Tribe rules (`sectionTribes()` / `tribesOf()`):
 - Tribes come from the card's `races` (fallback `race`); no tribe → our own key `"NONE"`.
@@ -106,7 +111,7 @@ Display names for tribe keys live in `TRIBE_LABELS` (e.g. `MECHANICAL` → "Mech
 - Three panes as above. Middle pane scrolls on its own; tribe titles are sticky.
   Below 45rem wide the panes stack: tiers, tribes, then results.
 - Card tiles: name + attack/health ("2/4") on top; printed keywords as full-word chips below,
-  coloured by group (combat / trigger / other, legend in the left pane), in the fixed order of
+  coloured by group (combat / trigger / other; the keyword filter's headings are the legend), in the fixed order of
   `KEYWORDS` in app.js. Keywords come from `mechanics`, minus non-printed tags (`TRIGGER_VISUAL`,
   `AURA`, `END_OF_TURN_TRIGGER`). Resilient (`KEYWORD_RESILIENT`) and Mission (`BACON_MISSION`)
   only got tags in the 2026-12-22 data; before that they were regex-matched in `text`. Activate
@@ -125,8 +130,10 @@ Display names for tribe keys live in `TRIBE_LABELS` (e.g. `MECHANICAL` → "Mech
 ## Roadmap (rough order)
 
 1. Sanity-check counts per tier and tribe against the game.
-2. Keyword filter / grouping (same `KEYWORDS` list the chips use).
-3. Maybe: grey out filter options that would show nothing, with counts beside each option.
+2. ~~Keyword filter~~ (done: single choice, with counts). Maybe later: keyword *grouping*
+   in the results, or picking several keywords.
+3. Maybe: grey out filter options that would show nothing (keywords already have counts; tiers
+   and tribes don't yet).
 4. More card detail on tiles (text, maybe art).
 5. Later: the full list of Battlegrounds cards, not just pool minions, to work with separately.
    Findings from the 2026-12-04 dump:

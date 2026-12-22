@@ -180,15 +180,21 @@ legend {
 .kw-trigger { background: #2f2a63; color: #c9c5f4; }
 .kw-other   { background: #3a3d43; color: #cfd3d8; }
 
-.legend { margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
-.legend-title {
-  width: 100%;
-  margin: 0 0 0.1rem;
-  color: var(--muted);
-  font-size: 0.85em;
+/* Keyword picker group headings ("Combat", ...). They also carry a .kw-* class,
+   which gives them the group's text colour; this rule must come after .kw-* so
+   it can drop the chip background. That makes the headings the colour legend. */
+.kw-group-title {
+  background: none;
+  margin: 0.6rem 0 0.15rem;
+  padding: 0 0.6rem;
+  font-size: 0.8em;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+
+/* Keyword options are tighter than tier/tribe rows: there are 17 of them. */
+#keyword-picker .option { padding: 0.2rem 0.6rem; }
 .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .card.is-open {
   border-color: var(--accent);
