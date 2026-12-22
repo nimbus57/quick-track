@@ -1,7 +1,11 @@
 # Quick Track
 
 A personal web tool for browsing Hearthstone Battlegrounds cards, loosely modelled on the
-in-game card list: the current minion pool, filtered by tier and tribe.
+in-game card list: the current minion pool, filtered by tier, tribe and keyword.
+
+**Goal:** a fast, targeted answer to questions that come up mid-round, which the in-game
+viewer (cards only) can't give and Google is too slow and broad for. Being a card viewer is the
+base for that. Weigh new features by how quickly they answer a real in-game question.
 
 ## Constraints
 
