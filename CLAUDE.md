@@ -174,20 +174,22 @@ Display names for tribe keys live in `TRIBE_LABELS` (e.g. `MECHANICAL` → "Mech
    b. Then the Extras cards that have no current-rotation flag: everything not `via: "pool"`
       (38 in the 2026-12-22 data). Each card's pop-out says how it was found. Wrong matches
       mean a rule in `find_extras()` needs tightening.
-2. ~~Keyword filter~~ (done: single choice, with counts). Maybe later: keyword *grouping*
+2. **Search.** Likely the most important feature: typing a name beats clicking through
+   filters mid-round. To decide: name only or card text too; one view or both.
+3. ~~Keyword filter~~ (done: single choice, with counts). Maybe later: keyword *grouping*
    in the results, or picking several keywords.
-3. Maybe: grey out filter options that would show nothing (keywords already have counts; tiers
+4. Maybe: grey out filter options that would show nothing (keywords already have counts; tiers
    and tribes don't yet).
-4. More card detail on tiles (text, maybe art).
-5. ~~Extra cards~~ (first cut done: Extras view, see "Extra cards" under Data). Next:
+5. More card detail on tiles (text, maybe art).
+6. ~~Extra cards~~ (first cut done: Extras view, see "Extra cards" under Data). Next:
    check the list against the game; maybe trinkets / anomalies / Timewarped if a rotation
    source turns up. `set: "BATTLEGROUNDS"` covers 6,174 cards (heroes, enchantments, trinkets,
    anomalies, goldens, rotated-out cards), too broad alone.
-6. Mark Duos-only cards on tiles (decided: a marker, no Solo / Duos toggle).
+7. Mark Duos-only cards on tiles (decided: a marker, no Solo / Duos toggle).
 
 ## Decisions (2026-12-25)
 
-- Duos-only cards: a marker on the tile, no Solo / Duos toggle (roadmap 6).
+- Duos-only cards: a marker on the tile, no Solo / Duos toggle (roadmap 7).
 - No-tribe minions with `battlegroundsAssociatedRaces` (e.g. Hog Watcher): only under No tribe
   for now. Tying them into their tribe's section probably makes sense, but not yet.
 - Naga stays its own tribe, even with only 2 cards.
