@@ -6586,8 +6586,2308 @@ window.QUICK_TRACK_DATA = {
       "type": "MINION"
     }
   ],
+  "extraFoundVia": {
+    "BG19_010t": {
+      "from": "Sewer Rat",
+      "via": "linked"
+    },
+    "BG20_GEM": {
+      "from": "Generous Geomancer",
+      "via": "text"
+    },
+    "BG20_GEM_DivineShield": {
+      "from": "Generous Geomancer",
+      "via": "text"
+    },
+    "BG20_GEM_Reborn": {
+      "from": "Generous Geomancer",
+      "via": "text"
+    },
+    "BG20_GEM_Taunt": {
+      "from": "Generous Geomancer",
+      "via": "text"
+    },
+    "BG20_GEMt": {
+      "from": "Blood Gem",
+      "via": "id"
+    },
+    "BG25_010t": {
+      "from": "Handless Forsaken",
+      "via": "linked"
+    },
+    "BG26_175": {
+      "from": "Crafty Cookfire",
+      "via": "linked"
+    },
+    "BG26_800t": {
+      "from": "Manasaber",
+      "via": "linked"
+    },
+    "BG27_084t": {
+      "from": "Sprightly Scarab",
+      "via": "id"
+    },
+    "BG27_084t2": {
+      "from": "Sprightly Scarab",
+      "via": "id"
+    },
+    "BG28_168": {
+      "via": "pool"
+    },
+    "BG28_169": {
+      "via": "pool"
+    },
+    "BG28_500": {
+      "via": "pool"
+    },
+    "BG28_503": {
+      "via": "pool"
+    },
+    "BG28_504": {
+      "via": "pool"
+    },
+    "BG28_507": {
+      "via": "pool"
+    },
+    "BG28_512": {
+      "via": "pool"
+    },
+    "BG28_518": {
+      "via": "pool"
+    },
+    "BG28_520": {
+      "via": "pool"
+    },
+    "BG28_521": {
+      "via": "pool"
+    },
+    "BG28_521t": {
+      "from": "Planar Telescope",
+      "via": "id"
+    },
+    "BG28_571": {
+      "via": "pool"
+    },
+    "BG28_573": {
+      "via": "pool"
+    },
+    "BG28_601": {
+      "via": "pool"
+    },
+    "BG28_606": {
+      "via": "pool"
+    },
+    "BG28_607": {
+      "via": "pool"
+    },
+    "BG28_698": {
+      "via": "pool"
+    },
+    "BG28_800": {
+      "via": "pool"
+    },
+    "BG28_805": {
+      "via": "pool"
+    },
+    "BG28_810": {
+      "via": "pool"
+    },
+    "BG28_814": {
+      "via": "pool"
+    },
+    "BG28_825": {
+      "via": "pool"
+    },
+    "BG28_827": {
+      "via": "pool"
+    },
+    "BG28_830": {
+      "via": "pool"
+    },
+    "BG28_838": {
+      "via": "pool"
+    },
+    "BG28_845": {
+      "via": "pool"
+    },
+    "BG28_849": {
+      "via": "pool"
+    },
+    "BG28_882": {
+      "via": "pool"
+    },
+    "BG28_884": {
+      "via": "pool"
+    },
+    "BG28_886": {
+      "via": "pool"
+    },
+    "BG28_888": {
+      "via": "pool"
+    },
+    "BG28_897": {
+      "via": "pool"
+    },
+    "BG28_966": {
+      "via": "pool"
+    },
+    "BG28_GIL_836": {
+      "via": "pool"
+    },
+    "BG30_123t": {
+      "from": "Fearless Foodie",
+      "via": "id"
+    },
+    "BG30_123t2": {
+      "from": "Fearless Foodie",
+      "via": "id"
+    },
+    "BG30_804": {
+      "via": "pool"
+    },
+    "BG31_242": {
+      "via": "pool"
+    },
+    "BG31_243": {
+      "via": "pool"
+    },
+    "BG31_244": {
+      "via": "pool"
+    },
+    "BG31_819": {
+      "via": "pool"
+    },
+    "BG31_881": {
+      "via": "pool"
+    },
+    "BG31_881t": {
+      "from": "Time Management",
+      "via": "id"
+    },
+    "BG31_881t2": {
+      "from": "Time Management",
+      "via": "id"
+    },
+    "BG31_886": {
+      "via": "pool"
+    },
+    "BG31_886t": {
+      "from": "Forest's Bounty",
+      "via": "id"
+    },
+    "BG31_886t2": {
+      "from": "Forest's Bounty",
+      "via": "id"
+    },
+    "BG31_889": {
+      "via": "pool"
+    },
+    "BG31_896": {
+      "via": "pool"
+    },
+    "BG32_237t": {
+      "from": "Intrepid Botanist",
+      "via": "id"
+    },
+    "BG32_237t2": {
+      "from": "Intrepid Botanist",
+      "via": "id"
+    },
+    "BG32_337": {
+      "via": "pool"
+    },
+    "BG32_815": {
+      "via": "pool"
+    },
+    "BG33_101": {
+      "via": "pool"
+    },
+    "BG33_811": {
+      "via": "pool"
+    },
+    "BG33_812": {
+      "via": "pool"
+    },
+    "BG33_813": {
+      "via": "pool"
+    },
+    "BG33_814": {
+      "via": "pool"
+    },
+    "BG33_815": {
+      "via": "pool"
+    },
+    "BG33_817": {
+      "via": "pool"
+    },
+    "BG34_272": {
+      "via": "pool"
+    },
+    "BG34_330": {
+      "via": "pool"
+    },
+    "BG34_444": {
+      "via": "pool"
+    },
+    "BG34_634t": {
+      "from": "Twilight Traverser",
+      "via": "group"
+    },
+    "BG34_635t": {
+      "from": "Twilight Traverser",
+      "via": "group"
+    },
+    "BG34_636t": {
+      "from": "Twilight Traverser",
+      "via": "group"
+    },
+    "BG34_637t": {
+      "from": "Twilight Traverser",
+      "via": "group"
+    },
+    "BG34_638t": {
+      "from": "Twilight Traverser",
+      "via": "group"
+    },
+    "BG34_888": {
+      "via": "pool"
+    },
+    "BG34_889": {
+      "via": "pool"
+    },
+    "BG34_990": {
+      "via": "pool"
+    },
+    "BG35_149": {
+      "via": "pool"
+    },
+    "BG35_150t": {
+      "from": "Trapped Clapper",
+      "via": "linked"
+    },
+    "BG35_911": {
+      "via": "pool"
+    },
+    "BG35_912": {
+      "via": "pool"
+    },
+    "BG35_922": {
+      "via": "pool"
+    },
+    "BG35_951": {
+      "via": "pool"
+    },
+    "BG36_303": {
+      "via": "pool"
+    },
+    "BG36_305": {
+      "from": "Sickly Ooze",
+      "via": "linked"
+    },
+    "BG36_332t2": {
+      "from": "Sky Admiral Rogers",
+      "via": "group"
+    },
+    "BG36_520t": {
+      "from": "Locked-up Mutineer",
+      "via": "linked"
+    },
+    "BG36_624": {
+      "via": "pool"
+    },
+    "BG36_880": {
+      "via": "pool"
+    },
+    "BG36_883": {
+      "via": "pool"
+    },
+    "BG36_884": {
+      "via": "pool"
+    },
+    "BG37_311": {
+      "via": "pool"
+    },
+    "BG37_320": {
+      "via": "pool"
+    },
+    "BG37_330t": {
+      "from": "U'cha the Mighty",
+      "via": "id"
+    },
+    "BG37_890": {
+      "via": "pool"
+    },
+    "BG37_891": {
+      "via": "pool"
+    },
+    "BG37_892": {
+      "via": "pool"
+    },
+    "BG37_893": {
+      "via": "pool"
+    },
+    "BG37_894": {
+      "via": "pool"
+    },
+    "BG37_900": {
+      "via": "pool"
+    },
+    "BG37_901": {
+      "via": "pool"
+    },
+    "BGDUO_120t": {
+      "from": "Well Wisher",
+      "via": "linked"
+    },
+    "BGFYM_002t": {
+      "from": "Underrot Spawn",
+      "via": "linked"
+    },
+    "BGS_115t": {
+      "from": "Sellemental",
+      "via": "linked"
+    },
+    "BGS_Treasures_030": {
+      "from": "Greymist Infiltrator",
+      "via": "linked"
+    },
+    "BG_BOT_312t": {
+      "from": "Cord Puller",
+      "via": "linked"
+    },
+    "BG_CFM_315t": {
+      "from": "Alleycat",
+      "via": "linked"
+    },
+    "BG_ICC_026t": {
+      "from": "Unholy Ritual",
+      "via": "text"
+    },
+    "EBG_Spell_014": {
+      "via": "pool"
+    },
+    "EBG_Spell_017": {
+      "via": "pool"
+    },
+    "EBG_Spell_032": {
+      "via": "pool"
+    },
+    "EBG_Spell_037": {
+      "via": "pool"
+    },
+    "EBG_Spell_038": {
+      "via": "pool"
+    },
+    "TB_BaconShop_Triples_01": {
+      "from": "Aureate Laureate",
+      "via": "text"
+    }
+  },
+  "extras": [
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 122864,
+      "id": "BG33_101",
+      "isBattlegroundsPoolSpell": true,
+      "name": "A New Sprout",
+      "referencedTags": [
+        "DISCOVER"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 1,
+      "text": "<b>Discover</b> a Tier 1 minion.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "attack": 1,
+      "battlegroundsPremiumDbfId": 130614,
+      "cardClass": "PRIEST",
+      "cost": 0,
+      "dbfId": 130613,
+      "health": 1,
+      "id": "BGFYM_002t",
+      "name": "Aberrant Tentacle",
+      "race": "ABERRATION",
+      "races": [
+        "ABERRATION"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "type": "MINION"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 117585,
+      "id": "BG31_886t",
+      "name": "All For One",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1} twice.",
+      "text": "Give a minion +6/+6 twice.",
+      "type": "SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "ELEMENTAL"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 130311,
+      "id": "BG35_911",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Arcane Absorption",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "Give a friendly Elemental half the stats of the highest-Health minion in the Tavern.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 103785,
+      "id": "BG28_500",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Armor Stash",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "Set your Armor to 5.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Anzka Nguyen",
+      "cardClass": "NEUTRAL",
+      "cost": 4,
+      "dbfId": 109232,
+      "id": "BG28_169",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Azerite Empowerment",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 6,
+      "text": "Give your minions +2/+2 twice.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Charlene Le Scanff",
+      "cardClass": "NEUTRAL",
+      "cost": 5,
+      "dbfId": 117671,
+      "id": "BG31_242",
+      "isBattlegroundsDuosExclusive": true,
+      "isBattlegroundsPoolSpell": true,
+      "name": "Bargain Bundle",
+      "referencedTags": [
+        "DISCOVER"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "<b>Discover</b> a minion.\nYour teammate gets the other options.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "battlegroundsDarkmoonPrizeTurn": 2,
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 66458,
+      "id": "BGS_Treasures_030",
+      "name": "Big Brann Play",
+      "referencedTags": [
+        "BATTLECRY"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 2,
+      "text": "Your <b>Battlecries</b> trigger an extra time this turn.",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Inès Rotzinger",
+      "attack": 4,
+      "battlegroundsPremiumDbfId": 126725,
+      "cardClass": "WARRIOR",
+      "cost": 0,
+      "dbfId": 126713,
+      "health": 6,
+      "id": "BG34_635t",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "name": "Black Chromadrake",
+      "race": "DRAGON",
+      "races": [
+        "DRAGON"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 3,
+      "text": "<b>Battlecry:</b> Your Tavern spells give an extra +1 Health this game.",
+      "type": "MINION"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 70136,
+      "id": "BG20_GEM",
+      "name": "Blood Gem",
+      "set": "BATTLEGROUNDS",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "text": "Give a minion +1/+1.",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Tiffany Chiu",
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 130698,
+      "id": "BG20_GEM_DivineShield",
+      "name": "Blood Gem",
+      "referencedTags": [
+        "DIVINE_SHIELD"
+      ],
+      "set": "BATTLEGROUNDS",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "text": "Give a minion +1/+1. If it's a Quilboar, also give it <b>Divine Shield</b>.",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Tiffany Chiu",
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 130700,
+      "id": "BG20_GEM_Reborn",
+      "name": "Blood Gem",
+      "set": "BATTLEGROUNDS",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "text": "Give a minion +1/+1. If it's a Quilboar, also give it <b>Reborn</b>.",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Tiffany Chiu",
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 130699,
+      "id": "BG20_GEM_Taunt",
+      "name": "Blood Gem",
+      "referencedTags": [
+        "TAUNT"
+      ],
+      "set": "BATTLEGROUNDS",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "text": "Give a minion +1/+1. If it's a Quilboar, also give it <b>Taunt</b>.",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Inès Rotzinger",
+      "attack": 4,
+      "battlegroundsPremiumDbfId": 126724,
+      "cardClass": "WARRIOR",
+      "cost": 0,
+      "dbfId": 126711,
+      "health": 4,
+      "id": "BG34_634t",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "name": "Blue Chromadrake",
+      "race": "DRAGON",
+      "races": [
+        "DRAGON"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 3,
+      "text": "[x]<b>Battlecry:</b> Get a random\n2-Cost Tavern spell.",
+      "type": "MINION"
+    },
+    {
+      "artist": "Inès Rotzinger",
+      "attack": 5,
+      "battlegroundsPremiumDbfId": 126727,
+      "cardClass": "WARRIOR",
+      "cost": 0,
+      "dbfId": 126717,
+      "health": 3,
+      "id": "BG34_637t",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "name": "Bronze Chromadrake",
+      "race": "DRAGON",
+      "races": [
+        "DRAGON"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 3,
+      "text": "<b>Battlecry:</b> Give your other Dragons +3/+1.",
+      "type": "MINION"
+    },
+    {
+      "artist": "L. Lullabi & K. Turovec",
+      "battlegroundsAssociatedRaces": [
+        "DRAGON"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 127503,
+      "id": "BG34_889",
+      "isBattlegroundsPoolSpell": true,
+      "mechanics": [
+        "START_OF_COMBAT"
+      ],
+      "name": "Brood of Nozdormu",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "<b>Start of Combat:</b> Double your left-most minion's Attack.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 103779,
+      "id": "BG28_800",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Careful Investment",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "Gain 2 Gold next turn.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Marta Vives Poch",
+      "cardClass": "NEUTRAL",
+      "cost": 4,
+      "dbfId": 100899,
+      "id": "EBG_Spell_032",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Channel the Devourer",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "Sell a friendly minion.\nGive its stats to a random friendly minion.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 105664,
+      "id": "BG28_518",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Chef's Choice",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Get a different minion of the same type.",
+      "techLevel": 2,
+      "text": "Choose a minion.\nGet a different minion of the same type.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "MURLOC"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 4,
+      "dbfId": 110400,
+      "id": "BG28_601",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Cloning Conch",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "Get a random Murloc and a copy of it.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 132649,
+      "id": "BG36_332t2",
+      "name": "Collect the Bounty",
+      "set": "BATTLEGROUNDS",
+      "text": "Increase your maximum Gold by 1.",
+      "type": "SPELL"
+    },
+    {
+      "artist": "L. Lullabi & A. Zemskov",
+      "battlegroundsAssociatedRaces": [
+        "ELEMENTAL"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 135226,
+      "id": "BG37_894",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Command the Elements",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "Get all 4 <b>Elemental Invocations</b>.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "David Kang",
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 120497,
+      "id": "BG28_521t",
+      "name": "Consolation Coin",
+      "set": "BATTLEGROUNDS",
+      "text": "[x]Gain 1 Gold.\n<i>(There were no available\n  minions of a valid type.)</i>",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Vika Yarova",
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 105265,
+      "id": "BG28_882",
+      "isBattlegroundsPoolSpell": true,
+      "mechanics": [
+        "DISCOVER"
+      ],
+      "name": "Contracted Corpse",
+      "referencedTags": [
+        "DEATHRATTLE"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "<b>Discover</b> a\n<b>Deathrattle</b> minion.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Rafael Zanchetin",
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 132153,
+      "id": "BG36_303",
+      "isBattlegroundsPoolSpell": true,
+      "mechanics": [
+        "InvisibleDeathrattle"
+      ],
+      "name": "Corrupted Coin",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "[x]Gain 2 Gold.\nIf you discard this,\nincrease your maximum\nGold by 2.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Christopher Hayes",
+      "battlegroundsAssociatedRaces": [
+        "DEMON"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 4,
+      "dbfId": 110407,
+      "id": "BG28_607",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Corrupted Cupcakes",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Make a Demon consume 3 minions.",
+      "techLevel": 5,
+      "text": "Choose a friendly Demon. It consumes 3 random minions in the Tavern to gain their stats.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "attack": 0,
+      "battlegroundsPremiumDbfId": 98944,
+      "cardClass": "HUNTER",
+      "cost": 0,
+      "dbfId": 98943,
+      "health": 1,
+      "id": "BG26_800t",
+      "mechanics": [
+        "TAUNT"
+      ],
+      "name": "Cubling",
+      "race": "BEAST",
+      "races": [
+        "BEAST"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "text": "<b>Taunt</b>",
+      "type": "MINION"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "MURLOC"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 131218,
+      "id": "BG35_149",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Deepwater Clan",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "Give a minion +2/+2. Give your Murlocs +2/+2.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 104445,
+      "id": "BG28_825",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Defender's Rites",
+      "referencedTags": [
+        "TAUNT"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1} and <b>Taunt</b>.",
+      "techLevel": 4,
+      "text": "Give a minion +7/+7 and <b>Taunt</b>.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "attack": 2,
+      "battlegroundsPremiumDbfId": 130085,
+      "cardClass": "WARLOCK",
+      "cost": 0,
+      "dbfId": 130084,
+      "health": 2,
+      "id": "BG35_150t",
+      "name": "Demon Fodder",
+      "race": "DEMON",
+      "races": [
+        "DEMON"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "text": "While this is in the Tavern,\nit feeds itself to a random friendly Demon and refills the slot.",
+      "type": "MINION"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 113907,
+      "id": "BG30_123t",
+      "name": "Dig In",
+      "referencedTags": [
+        "BACON_BLOOD_GEM_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "text": "Your <b>Blood Gems</b> give an extra +1/+1 this game.",
+      "type": "SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 117576,
+      "id": "BG31_881t2",
+      "name": "Do It Later",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "text": "At the start of your next turn, give your minions +2/+2 twice.",
+      "type": "SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "DRAGON"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 136015,
+      "id": "BG37_311",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Dragonstorm",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 6,
+      "text": "[x]Give your Dragons\n\"At the end of your\nturn, gain +2/+2.\"",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "ELEMENTAL"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 126909,
+      "id": "BG34_444",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Easterly Winds",
+      "referencedTags": [
+        "BACON_REFRESH_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "[x]After the Tavern\nis <b>Refreshed</b> this game,\ngive a random minion\nin it +10/+10.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 104440,
+      "id": "BG28_814",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Echoing Roar",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give \"At the end of your turn, gain +{0}/+{1}.\"",
+      "techLevel": 3,
+      "text": "Give a friendly minion \"At the end of your turn, gain +3/+3.\"",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Vlad Botos",
+      "attack": 8,
+      "battlegroundsPremiumDbfId": 101281,
+      "cardClass": "MAGE",
+      "cost": 0,
+      "dbfId": 101280,
+      "health": 8,
+      "id": "BG26_175",
+      "mechanics": [
+        "DIVINE_SHIELD"
+      ],
+      "name": "Elemental of Surprise",
+      "race": "ELEMENTAL",
+      "races": [
+        "ELEMENTAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 6,
+      "text": "<b>Divine Shield</b>\nThis minion can triple with any Elemental.",
+      "type": "MINION"
+    },
+    {
+      "artist": "Caroline Gariba",
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 104502,
+      "id": "BG28_512",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Enchanted Lasso",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 1,
+      "text": "Steal a random minion from the Tavern.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 130312,
+      "id": "BG35_912",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Eonar's Favor",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "Choose a minion. Give minions of its type in the Tavern +3/+3 this game.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Vika Yarova",
+      "cardClass": "NEUTRAL",
+      "cost": 5,
+      "dbfId": 100601,
+      "id": "EBG_Spell_017",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Eyes of the Earth Mother",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Make a friendly minion Golden.",
+      "techLevel": 6,
+      "text": "Choose a friendly minion from Tier 4 or below. Make it Golden.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 113908,
+      "id": "BG30_123t2",
+      "name": "Fill Your Plate",
+      "referencedTags": [
+        "BACON_BLOOD_GEM_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "text": "Get 4 <b>Blood Gems</b>.",
+      "type": "SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 117584,
+      "id": "BG31_886",
+      "isBattlegroundsPoolSpell": true,
+      "mechanics": [
+        "CHOOSE_ONE"
+      ],
+      "name": "Forest's Bounty",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1} twice.",
+      "techLevel": 5,
+      "text": "<b>Choose One</b> - Give a\nminion +6/+6 twice; or Give your minions +2/+2.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 103791,
+      "id": "BG28_503",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Fortify",
+      "referencedTags": [
+        "TAUNT"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1} and <b>Taunt</b>.",
+      "techLevel": 1,
+      "text": "Give a minion\n+3 Health and <b>Taunt</b>.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Mooncolony",
+      "battlegroundsAssociatedRaces": [
+        "PIRATE"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 122185,
+      "id": "BG33_814",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Friendly Bounty",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "Get a random minion of your most common type.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "QUILBOAR"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 110642,
+      "id": "BG28_698",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Gem Confiscation",
+      "referencedTags": [
+        "BACON_BLOOD_GEM_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "[x]This plays 3 <b>Blood\nGems</b> on a minion.\nIt steals all <b>Blood Gems</b>\nfrom its neighbors.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 121721,
+      "id": "BG32_237t2",
+      "name": "Giant Dewdrop",
+      "set": "BATTLEGROUNDS",
+      "text": "Your Tavern spells give an extra +2 Health this game.",
+      "type": "SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 5,
+      "dbfId": 104448,
+      "id": "BG28_830",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Golden Touch",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "Make a random minion in the Tavern Golden.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "BOSi Studio",
+      "battlegroundsAssociatedRaces": [
+        "BEAST"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 136104,
+      "id": "BG37_320",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Goldrinn's Blessing",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "Your Beasts have +2/+2 this game <i>(wherever they are).</i>",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Inès Rotzinger",
+      "attack": 3,
+      "battlegroundsPremiumDbfId": 126729,
+      "cardClass": "WARRIOR",
+      "cost": 0,
+      "dbfId": 126715,
+      "health": 5,
+      "id": "BG34_636t",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "name": "Green Chromadrake",
+      "race": "DRAGON",
+      "races": [
+        "DRAGON"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 3,
+      "text": "<b>Battlecry:</b> Give your other Dragons +1/+3.",
+      "type": "MINION"
+    },
+    {
+      "artist": "Alex Alexandrov",
+      "attack": 2,
+      "cardClass": "PRIEST",
+      "cost": 0,
+      "dbfId": 132156,
+      "health": 1,
+      "id": "BG36_305",
+      "mechanics": [
+        "InvisibleDeathrattle"
+      ],
+      "name": "Growing Ooze",
+      "race": "ABERRATION",
+      "races": [
+        "ABERRATION"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "text": "[x]If you discard this, give your\nminions and <b>Deity</b> +2/+1.\nImprove future Growing Oozes.\n<i>(Can't be tripled.)</i>",
+      "type": "MINION"
+    },
+    {
+      "attack": 2,
+      "battlegroundsPremiumDbfId": 70802,
+      "cardClass": "HUNTER",
+      "cost": 0,
+      "dbfId": 70791,
+      "health": 3,
+      "id": "BG19_010t",
+      "mechanics": [
+        "TAUNT"
+      ],
+      "name": "Half-Shell",
+      "race": "BEAST",
+      "races": [
+        "BEAST"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "text": "<b>Taunt</b>",
+      "type": "MINION"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 5,
+      "dbfId": 119718,
+      "id": "BG31_896",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Hallowed Ritual",
+      "referencedTags": [
+        "DISCOVER"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 7,
+      "text": "<b>Discover</b> a Tier 7 minion.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Ivan Fomin",
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 104559,
+      "id": "BG28_571",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Hasty Excavation",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 2,
+      "text": "Gain 1 Gold.\nThis costs Health to\nbuy instead of Gold.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Mooncolony",
+      "battlegroundsAssociatedRaces": [
+        "PIRATE"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 122182,
+      "id": "BG33_811",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Healthy Bounty",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "Give four friendly minions +4 Health.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Jim Nelson",
+      "attack": 2,
+      "battlegroundsPremiumDbfId": 100154,
+      "cardClass": "DEATHKNIGHT",
+      "cost": 0,
+      "dbfId": 100153,
+      "health": 1,
+      "id": "BG25_010t",
+      "mechanics": [
+        "REBORN"
+      ],
+      "name": "Helping Hand",
+      "race": "UNDEAD",
+      "races": [
+        "UNDEAD"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "text": "<b>Reborn</b>",
+      "type": "MINION"
+    },
+    {
+      "artist": "Vika Yarova",
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 105264,
+      "id": "BG28_GIL_836",
+      "isBattlegroundsPoolSpell": true,
+      "mechanics": [
+        "DISCOVER"
+      ],
+      "name": "Hired Headhunter",
+      "referencedTags": [
+        "BATTLECRY"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "<b>Discover</b> a\n<b>Battlecry</b> minion.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Mooncolony",
+      "battlegroundsAssociatedRaces": [
+        "PIRATE"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 122183,
+      "id": "BG33_812",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Hostile Bounty",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "Give four friendly minions +4 Attack.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 117575,
+      "id": "BG31_881t",
+      "name": "Hurry Up",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "text": "Give your minions +2/+2.",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Zoltan Boros",
+      "battlegroundsAssociatedRaces": [
+        "ELEMENTAL"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 135225,
+      "id": "BG37_893",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Invocation of Air",
+      "referencedTags": [
+        "WINDFURY"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "techLevel": 4,
+      "text": "[x]Give a minion +5/+5.\nIf it's an Elemental,\nalso give it <b>Windfury</b>\nuntil next turn.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Zoltan Boros",
+      "battlegroundsAssociatedRaces": [
+        "ELEMENTAL"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 135223,
+      "id": "BG37_891",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Invocation of Earth",
+      "referencedTags": [
+        "TAUNT"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "techLevel": 2,
+      "text": "[x]Give a minion +3/+3.\nIf it's an Elemental,\nalso give it <b>Taunt</b>\nuntil next turn.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Zoltan Boros",
+      "battlegroundsAssociatedRaces": [
+        "ELEMENTAL"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 135224,
+      "id": "BG37_892",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Invocation of Fire",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "techLevel": 3,
+      "text": "[x]Give a minion +4/+4.\nIf it's an Elemental,\nalso give it <b>Reborn</b>\nuntil next turn.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Zoltan Boros",
+      "battlegroundsAssociatedRaces": [
+        "ELEMENTAL"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 135222,
+      "id": "BG37_890",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Invocation of Water",
+      "referencedTags": [
+        "DIVINE_SHIELD"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "techLevel": 5,
+      "text": "[x]Give a minion +6/+6.\nIf it's an Elemental, also\ngive it <b>Divine Shield</b>\nuntil next turn.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 104446,
+      "id": "BG28_827",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Leaf Through the Pages",
+      "referencedTags": [
+        "BACON_REFRESH_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 2,
+      "text": "Gain 2 free <b>Refreshes</b>.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 132766,
+      "hideCost": true,
+      "id": "BG36_520t",
+      "name": "Lockbox",
+      "set": "BATTLEGROUNDS",
+      "text": "[x]<b>Unplayable.</b> In 5 turns,\nbreak this open and get a\nrandom Golden minion\nwith a type! <i>(5 turns left!)</i>",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Susan Aniorte",
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 100911,
+      "id": "EBG_Spell_038",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Lost Staff of Hamuul",
+      "referencedTags": [
+        "BACON_REFRESH_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "<b>Refresh</b> with minions of this type.",
+      "techLevel": 6,
+      "text": "[x]Choose a minion.\n<b>Refresh</b> the Tavern\nwith minions of its type.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 72652,
+      "id": "BG20_GEMt",
+      "name": "Mass Blood Gem",
+      "set": "BATTLEGROUNDS",
+      "text": "Give all friendly minions +0/+0.",
+      "type": "SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 4,
+      "dbfId": 130527,
+      "id": "BG34_272",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Menagerie Tableware",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 7,
+      "text": "Give your minions +3/+3. Repeat for each different friendly minion type.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "DEMON"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 132903,
+      "id": "BG36_880",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Methodical Madness",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Make a friendly Demon consume 2 random minions.",
+      "techLevel": 4,
+      "text": "[x]Choose a friendly Demon.\nIt consumes 2 random\nTavern minions to gain their\nstats and <b><b>Bonus Keyword</b>s</b>.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Vladimir Kafanov",
+      "attack": 1,
+      "battlegroundsPremiumDbfId": 58377,
+      "cardClass": "PALADIN",
+      "cost": 1,
+      "dbfId": 96810,
+      "health": 1,
+      "id": "BG_BOT_312t",
+      "name": "Microbot",
+      "race": "MECHANICAL",
+      "races": [
+        "MECHANICAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "type": "MINION"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 131152,
+      "id": "BG35_951",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Might of Stormwind",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 2,
+      "text": "Give four random friendly minions +1/+2.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Inès (Ourka) Rotzinger",
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 105271,
+      "id": "BG28_888",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Misplaced Tea Set",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "Give a friendly minion of each type +3/+3.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Daren Bader",
+      "attack": 1,
+      "battlegroundsPremiumDbfId": 136217,
+      "cardClass": "HUNTER",
+      "cost": 0,
+      "dbfId": 136216,
+      "faction": "HORDE",
+      "health": 1,
+      "id": "BG37_330t",
+      "name": "Monkey",
+      "race": "BEAST",
+      "races": [
+        "BEAST"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "type": "MINION"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 104472,
+      "id": "BG28_845",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Natural Blessing",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give minions of this type +{0}/+{1}.",
+      "techLevel": 4,
+      "text": "Choose a minion. Give all minions that share a type with it +2/+2.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 117586,
+      "id": "BG31_886t2",
+      "name": "One For All",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "text": "Give your minions +2/+2.",
+      "type": "SPELL"
+    },
+    {
+      "artist": "Valeria Styajkina",
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 105267,
+      "id": "BG28_884",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Overconfidence",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "If you win your next combat, gain 3 Gold.\nIf you tie, gain 1.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 104601,
+      "id": "BG28_838",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Perfect Vision",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Set stats to {0}/{1}.",
+      "techLevel": 6,
+      "text": "Set a minion's stats to 20/20.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 4,
+      "dbfId": 105669,
+      "id": "BG28_521",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Planar Telescope",
+      "referencedTags": [
+        "DISCOVER"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "[x]<b>Discover</b> a minion of\nyour most common type.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 100596,
+      "id": "EBG_Spell_014",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Pointy Arrow",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "techLevel": 1,
+      "text": "[x]Give a minion\n+4 Attack.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "James Ryman",
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 119471,
+      "id": "BG31_244",
+      "isBattlegroundsDuosExclusive": true,
+      "isBattlegroundsPoolSpell": true,
+      "name": "Portal in a Crystal",
+      "referencedTags": [
+        "BACON_PASS_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "<b>Pass</b> a friendly\nnon-Golden minion.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 119470,
+      "id": "BG31_243",
+      "isBattlegroundsDuosExclusive": true,
+      "isBattlegroundsPoolSpell": true,
+      "name": "Portal in a Fountain",
+      "referencedTags": [
+        "BACON_PASS_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "<b>Pass</b> a minion in the Tavern.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 121719,
+      "id": "BG32_237t",
+      "name": "Pristine Lilies",
+      "set": "BATTLEGROUNDS",
+      "text": "Your Tavern spells give an extra +2 Attack this game.",
+      "type": "SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "NAGA"
+      ],
+      "cost": 2,
+      "dbfId": 130713,
+      "id": "BG35_922",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Queen's Command",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "Give your minions +2/+2. Give all your Naga another +2/+2.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Kleston Marques",
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 103793,
+      "id": "BG28_504",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Recruit a Trainee",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 1,
+      "text": "[x]Get a random\nTier 1 minion.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Inès Rotzinger",
+      "attack": 6,
+      "battlegroundsPremiumDbfId": 126728,
+      "cardClass": "WARRIOR",
+      "cost": 0,
+      "dbfId": 126718,
+      "health": 4,
+      "id": "BG34_638t",
+      "mechanics": [
+        "BATTLECRY"
+      ],
+      "name": "Red Chromadrake",
+      "race": "DRAGON",
+      "races": [
+        "DRAGON"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 3,
+      "text": "<b>Battlecry:</b> Your Tavern spells give an extra +1 Attack this game.",
+      "type": "MINION"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 133711,
+      "id": "BG36_624",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Repair Job",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "techLevel": 3,
+      "text": "Give a minion +4/+8.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 113901,
+      "id": "BG30_804",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Robust Evolution",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "Choose a minion. Transform it into a random minion of a higher Tier. It keeps its stats.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 4,
+      "dbfId": 103796,
+      "id": "BG28_507",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Sacred Gift",
+      "referencedTags": [
+        "DIVINE_SHIELD"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give <b>Divine Shield</b>.",
+      "techLevel": 7,
+      "text": "Give a minion\n<b>Divine Shield</b>.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Marta Vives Poch",
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 104494,
+      "id": "BG28_849",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Saloon's Finest",
+      "referencedTags": [
+        "BACON_REFRESH_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "<b>Refresh</b> the Tavern\nwith Tavern spells.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Danny Beck",
+      "battlegroundsAssociatedRaces": [
+        "MECHANICAL"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 122899,
+      "id": "BG33_817",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Sanctify",
+      "referencedTags": [
+        "DIVINE_SHIELD"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "[x]Give your minions\nwith <b>Divine Shield</b>\n+4/+2.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "MURLOC"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 120940,
+      "id": "BG32_337",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Seafood Stew",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1} for each <b>Bonus Keyword</b> in your warband.",
+      "techLevel": 3,
+      "text": "Give a minion +1/+1. Repeat for each different <b>Bonus Keyword</b> in your warband.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 127288,
+      "id": "BG34_330",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Search Through Time",
+      "referencedTags": [
+        "DISCOVER"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 2,
+      "text": "<b>Discover</b> a minion of your Tier. Lock it in your hand for 1 turn.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Mooncolony",
+      "battlegroundsAssociatedRaces": [
+        "PIRATE"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 122184,
+      "id": "BG33_813",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Selfish Bounty",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "techLevel": 3,
+      "text": "Give your left-most minion +6/+6.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 119599,
+      "id": "BG31_889",
+      "isBattlegroundsPoolSpell": true,
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "name": "Sharing is Caring",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 7,
+      "text": "<b>Start of Combat:</b> Your left-most minion gains stats equal to the nearest enemy minion's.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "NAGA"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 120900,
+      "id": "BG32_815",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Shifting Tide",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1} twice. Repeat if Naga.",
+      "techLevel": 4,
+      "text": "[x]Give a minion +1/+1\ntwice. If it's a Naga,\nrepeat this.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 109230,
+      "id": "BG28_168",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Shiny Ring",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "Give your minions +1/+1.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Andrew Hou",
+      "attack": 1,
+      "battlegroundsPremiumDbfId": 99630,
+      "cardClass": "DEATHKNIGHT",
+      "cost": 0,
+      "dbfId": 99629,
+      "health": 1,
+      "id": "BG_ICC_026t",
+      "name": "Skeleton",
+      "race": "UNDEAD",
+      "races": [
+        "UNDEAD"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "type": "MINION"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "NAGA"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 110406,
+      "id": "BG28_606",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Spitescale Special",
+      "referencedTags": [
+        "BACON_SPELLCRAFT_ID"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "Get 3 random <b>Spellcraft</b> spells.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 108911,
+      "id": "BG27_084t",
+      "name": "Sprightly Sprucing",
+      "set": "BATTLEGROUNDS",
+      "targetingArrowText": "Give stats and <b>Reborn</b>.",
+      "text": "Give a Beast +1/+1\nand <b>Reborn</b>.",
+      "type": "SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 108914,
+      "id": "BG27_084t2",
+      "name": "Sprightly Support",
+      "referencedTags": [
+        "WINDFURY"
+      ],
+      "set": "BATTLEGROUNDS",
+      "targetingArrowText": "Give stats and Windfury.",
+      "text": "Give a Beast +4 Attack and <b>Windfury</b>.",
+      "type": "SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 105276,
+      "id": "BG28_886",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Staff of Enrichment",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "Give minions in the Tavern +2/+2\nthis game.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Kleston Marques",
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 104029,
+      "id": "BG28_805",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Strike Oil",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 2,
+      "text": "Increase your maximum Gold by 1.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Anton Zemskov",
+      "attack": 1,
+      "battlegroundsPremiumDbfId": 60054,
+      "cardClass": "HUNTER",
+      "cost": 1,
+      "dbfId": 96759,
+      "health": 1,
+      "id": "BG_CFM_315t",
+      "name": "Tabbycat",
+      "race": "BEAST",
+      "races": [
+        "BEAST"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "type": "MINION"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 104436,
+      "id": "BG28_810",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Tavern Coin",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 1,
+      "text": "Gain 1 Gold.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 105752,
+      "id": "BG28_897",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Tavern Dish Banana",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "techLevel": 1,
+      "text": "Give a minion +2/+2.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Marta Vives Poch",
+      "battlegroundsAssociatedRaces": [
+        "ELEMENTAL"
+      ],
+      "battlegroundsRelatedCard": 116736,
+      "cardClass": "NEUTRAL",
+      "cost": 4,
+      "dbfId": 117670,
+      "id": "BG31_819",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Temperature Shift",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "Get a Fire Baller and a Snow Baller.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 105903,
+      "id": "BG28_966",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Them Apples",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 1,
+      "text": "Give minions in the Tavern +1/+2.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 4,
+      "dbfId": 117573,
+      "id": "BG31_881",
+      "isBattlegroundsPoolSpell": true,
+      "mechanics": [
+        "CHOOSE_ONE"
+      ],
+      "name": "Time Management",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "[x]<b>Choose One -</b> Give your\nminions +2/+2; or At the\nstart of your next turn, give\nyour minions +2/+2 twice.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "UNDEAD"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 126957,
+      "id": "BG34_888",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Tomb Turning",
+      "referencedTags": [
+        "DISCOVER"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "[x]<b>Discover</b> an Undead.\nIt dies if you play it\nthis turn.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 105667,
+      "id": "BG28_520",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Tricky Trousers",
+      "referencedTags": [
+        "TAUNT"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1}. Give or remove <b>Taunt</b>.",
+      "techLevel": 3,
+      "text": "Give a minion +1/+2 and <b>Taunt</b>. If it already has <b>Taunt</b>, remove it.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 59604,
+      "id": "TB_BaconShop_Triples_01",
+      "name": "Triple Reward",
+      "referencedTags": [
+        "DISCOVER"
+      ],
+      "set": "BATTLEGROUNDS",
+      "text": "<b>Discover</b> a minion\nfrom <b>Tier 0</b>.",
+      "type": "SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 136070,
+      "id": "BG37_901",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Tumultuous Growth",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Cast {0} random Tavern spells on this.",
+      "techLevel": 4,
+      "text": "Choose a minion. Cast 2 random Tavern spells <i>(targeting it if possible).</i>",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "battlegroundsAssociatedRaces": [
+        "UNDEAD"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 1,
+      "dbfId": 135260,
+      "id": "BG37_900",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Unholy Ritual",
+      "referencedTags": [
+        "DEATHRATTLE"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give \"Deathrattle: Summon one 1/1 Skeleton.\"",
+      "techLevel": 3,
+      "text": "Give an Undead \"<b>Deathrattle:</b> Summon one 1/1 Skeleton.\"",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 100910,
+      "id": "EBG_Spell_037",
+      "isBattlegroundsPoolSpell": true,
+      "mechanics": [
+        "DISCOVER"
+      ],
+      "name": "Unmasked Identity",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "<b>Discover</b> a new\nHero Power.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Kleston Marques",
+      "cardClass": "NEUTRAL",
+      "cost": 3,
+      "dbfId": 104560,
+      "id": "BG28_573",
+      "isBattlegroundsPoolSpell": true,
+      "mechanics": [
+        "START_OF_COMBAT"
+      ],
+      "name": "Upper Hand",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "<b>Start of Combat:</b> Set\na random enemy minion's Health to 1.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "attack": 3,
+      "battlegroundsPremiumDbfId": 97580,
+      "cardClass": "MAGE",
+      "cost": 0,
+      "dbfId": 64040,
+      "health": 3,
+      "id": "BGS_115t",
+      "name": "Water Droplet",
+      "race": "ELEMENTAL",
+      "races": [
+        "ELEMENTAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 1,
+      "type": "MINION"
+    },
+    {
+      "artist": "Anton Zemskov",
+      "battlegroundsAssociatedRaces": [
+        "PIRATE"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 127506,
+      "id": "BG34_990",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Wave of Gold",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 5,
+      "text": "Give your minions +3/+3. Give Golden ones another +3/+3.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "artist": "Mooncolony",
+      "battlegroundsAssociatedRaces": [
+        "PIRATE"
+      ],
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 122186,
+      "id": "BG33_815",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Wealthy Bounty",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 3,
+      "text": "Gain 2 Gold.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "battlegroundsRelatedCard": 100596,
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 133371,
+      "id": "BG36_884",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Weapons Forge",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "techLevel": 4,
+      "text": "Get 3 Pointy Arrows.",
+      "type": "BATTLEGROUND_SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 0,
+      "dbfId": 105836,
+      "id": "BGDUO_120t",
+      "name": "Well Wishes",
+      "referencedTags": [
+        "BACON_PASS_TOOLTIP"
+      ],
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "SPELLCRAFT",
+      "text": "<b>Pass</b> a non-Golden minion <i>(except Well Wisher)</i>.",
+      "type": "SPELL"
+    },
+    {
+      "cardClass": "NEUTRAL",
+      "cost": 2,
+      "dbfId": 133369,
+      "id": "BG36_883",
+      "isBattlegroundsPoolSpell": true,
+      "name": "Winner's Bread",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "TAVERN",
+      "targetingArrowText": "Give +{0}/+{1}.",
+      "techLevel": 2,
+      "text": "[x]Give a minion +2/+3.\nIf you win your next combat,\ngive it another +4/+6 at\nthe start of your next turn.",
+      "type": "BATTLEGROUND_SPELL"
+    }
+  ],
   "meta": {
     "count": 281,
+    "extraCount": 119,
     "fetchedAt": "2026-12-22T14:28:29+00:00",
     "source": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json"
   }

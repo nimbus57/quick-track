@@ -1,7 +1,8 @@
 // Quick Track - Hearthstone Battlegrounds card browser
 // Plain JavaScript, no framework, no build step.
 //
-// Flow:  cards -> pick tribe sections -> filter by tier and keyword -> group by tier -> render
+// Flow:  view's cards -> pick tribe sections -> filter by tier and keyword -> group by tier -> render
+// Two views (VIEWS): pool minions, and extra cards (pool spells, tokens, generated spells).
 "use strict";
 
 // Card data comes from data/bg-cards.js (loaded by index.html before this file),
@@ -18,12 +19,14 @@
 const ANY = "any";        // tribe or keyword filter switched off
 const ALL_TYPE = "ALL";   // the "All" minion type (counts as every tribe in game)
 const NONE = "NONE";      // no tribe
+const SPELL = "SPELL";    // not a minion: spells get their own section (extra cards view)
 
 // Display names where the data's key isn't what the game shows.
 const TRIBE_LABELS = {
   MECHANICAL: "Mech",
   ALL: "All-type",
   NONE: "No tribe",
+  SPELL: "Spell",
 };
 
 function tribeLabel(key) {
@@ -33,14 +36,15 @@ function tribeLabel(key) {
 // Every tribe a card belongs to. Dual-tribe minions return two keys,
 // so they appear in both tribe sections.
 function tribesOf(card) {
+  if (card.type !== "MINION") return [SPELL];
   const races = card.races ?? (card.race ? [card.race] : []);
   return races.length > 0 ? races : [NONE];
 }
 
-// All tribe keys in the data: real tribes A-Z, then All-type, then No tribe.
+// All tribe keys in the data: real tribes A-Z, then All-type, No tribe, Spell.
 function collectTribes(cards) {
   const found = new Set(cards.flatMap(tribesOf));
-  const special = [ALL_TYPE, NONE].filter((key) => found.has(key));
+  const special = [ALL_TYPE, NONE, SPELL].filter((key) => found.has(key));
   const normal = [...found].filter((key) => !special.includes(key)).sort();
   return [...normal, ...special];
 }
@@ -48,7 +52,7 @@ function collectTribes(cards) {
 // Which tribe sections to show for the current tribe choice.
 function sectionTribes() {
   if (state.tribe === ANY) return state.tribes;
-  if (state.tribe === ALL_TYPE || state.tribe === NONE) return [state.tribe];
+  if (state.tribe === ALL_TYPE || state.tribe === NONE || state.tribe === SPELL) return [state.tribe];
   // A single real tribe: show it, plus All-type minions (they count as it too).
   return state.tribes.includes(ALL_TYPE) ? [state.tribe, ALL_TYPE] : [state.tribe];
 }
@@ -110,16 +114,45 @@ function keywordsOf(card) {
 // State
 // ---------------------------------------------------------------------------
 
+// The two lists you can browse. Filled in by init() from the data file.
+const VIEWS = {
+  pool:   { label: "Minions", cards: [], noun: "minions" },
+  extras: { label: "Extras",  cards: [], noun: "cards" },
+};
+
 const state = {
-  cards: [],
-  tribes: [],     // every tribe key in the data
-  tiers: [],      // every tier number in the data
-  tier: "all",    // "all" or a tier number
+  view: "pool",   // key of VIEWS
+  cards: [],      // the current view's cards; everything below works on these
+  tribes: [],     // every tribe key in the current view
+  tiers: [],      // every tier in the current view (numbers, then NO_TIER)
+  tier: "all",    // "all", a tier number or NO_TIER
   tribe: ANY,     // ANY or a tribe key
   keyword: ANY,   // ANY, a keyword label ("Taunt") or a keyword group ("combat")
   cardsById: new Map(),    // card id -> full card object, for the detail pop-out
   keywordsById: new Map(), // card id -> [keyword], worked out once at startup
+  foundVia: {},            // extra card id -> { via, from }: how the script found it
 };
+
+// ---------------------------------------------------------------------------
+// Tiers
+//
+// Pool minions all have a tier (techLevel); many extra cards (generated spells)
+// don't, so they go in a "No tier" group, listed last.
+// ---------------------------------------------------------------------------
+
+const NO_TIER = "none";
+
+function tierOf(card) {
+  return card.techLevel ?? NO_TIER;
+}
+
+function tierLabel(tier) {
+  return tier === NO_TIER ? "No tier" : `Tier ${tier}`;
+}
+
+// Sort order: numbers ascending, NO_TIER after them.
+const tierRank = (tier) => (tier === NO_TIER ? Infinity : tier);
+const byTierRank = (a, b) => tierRank(a) - tierRank(b);
 
 // ---------------------------------------------------------------------------
 // Building the view: [{ tribe, tiers: [{ tier, cards }] }]
@@ -129,7 +162,7 @@ const byName = (a, b) => a.name.localeCompare(b.name);
 
 // One small test per filter, shared by buildView() and the keyword counts.
 function matchesTier(card) {
-  return state.tier === "all" || card.techLevel === state.tier;
+  return state.tier === "all" || tierOf(card) === state.tier;
 }
 
 // `choice` is ANY, a keyword label ("Taunt") or a whole group ("combat").
@@ -154,14 +187,15 @@ function buildView() {
         tribesOf(card).includes(tribe) && matchesTier(card) && hasKeyword(card, state.keyword)
     );
 
-    const byTier = new Map(); // tier number -> cards
+    const byTier = new Map(); // tier -> cards
     for (const card of cards) {
-      if (!byTier.has(card.techLevel)) byTier.set(card.techLevel, []);
-      byTier.get(card.techLevel).push(card);
+      const tier = tierOf(card);
+      if (!byTier.has(tier)) byTier.set(tier, []);
+      byTier.get(tier).push(card);
     }
 
     const tiers = [...byTier.keys()]
-      .sort((a, b) => a - b)
+      .sort(byTierRank)
       .map((tier) => ({ tier, cards: byTier.get(tier).sort(byName) }));
 
     return { tribe, count: cards.length, tiers };
@@ -183,7 +217,7 @@ function el(tag, className, text) {
 
 function renderTierGroup({ tier, cards }) {
   const group = el("div", "tier-group");
-  const heading = el("h3", null, `Tier ${tier} `);
+  const heading = el("h3", null, `${tierLabel(tier)} `);
   heading.append(el("span", "count", `(${cards.length})`));
 
   const list = el("ul", "cards");
@@ -193,12 +227,13 @@ function renderTierGroup({ tier, cards }) {
     button.type = "button";
     button.dataset.cardId = card.id; // looked up in state.cardsById on click
 
-    // Top line: name on the left, attack/health on the right ("2/4").
+    // Top line: name on the left; on the right attack/health ("2/4") for a
+    // minion, gold cost ("3 gold") for a spell.
+    const stats = card.type === "MINION"
+      ? `${card.attack ?? "?"}/${card.health ?? "?"}`
+      : `${card.cost ?? "?"} gold`;
     const top = el("span", "card-top");
-    top.append(
-      el("span", "card-name", card.name),
-      el("span", "card-stats", `${card.attack ?? "?"}/${card.health ?? "?"}`)
-    );
+    top.append(el("span", "card-name", card.name), el("span", "card-stats", stats));
     button.append(top);
 
     // Keyword chips underneath, if the card has any.
@@ -225,10 +260,11 @@ function renderTribeSection({ tribe, count, tiers }) {
   box.append(heading);
 
   if (tiers.length === 0) {
-    // e.g. "No minions.", "No minions at tier 3.", "No minions at tier 3 with Taunt."
-    const where = state.tier === "all" ? "" : ` at tier ${state.tier}`;
+    // e.g. "No minions.", "No minions at tier 3.", "No cards with no tier with Taunt."
+    const where =
+      state.tier === "all" ? "" : state.tier === NO_TIER ? " with no tier" : ` at tier ${state.tier}`;
     const withKw = state.keyword === ANY ? "" : ` with ${keywordChoiceLabel(state.keyword)}`;
-    box.append(el("p", "empty", `No minions${where}${withKw}.`));
+    box.append(el("p", "empty", `No ${VIEWS[state.view].noun}${where}${withKw}.`));
   } else {
     for (const tierGroup of tiers) box.append(renderTierGroup(tierGroup));
   }
@@ -236,7 +272,15 @@ function renderTribeSection({ tribe, count, tiers }) {
 }
 
 function render() {
-  cardPane.replaceChildren(...buildView().map(renderTribeSection));
+  // With Tribe = Any, empty sections are dropped (the extras view has many).
+  // A tribe you picked still shows its "No minions at tier N." message.
+  let sections = buildView();
+  if (state.tribe === ANY) sections = sections.filter((s) => s.count > 0);
+  if (sections.length > 0) {
+    cardPane.replaceChildren(...sections.map(renderTribeSection));
+  } else {
+    showStatus(`No ${VIEWS[state.view].noun} match these filters.`);
+  }
   cardPane.scrollTop = 0;
   markOpenCard();
   updateKeywordCounts();
@@ -256,12 +300,25 @@ function render() {
 
 const detail = document.getElementById("card-detail");
 const detailTitle = document.getElementById("card-detail-title");
+const detailNote = document.getElementById("card-detail-note");
 const detailJson = document.getElementById("card-detail-json");
 let openCardId = null;
+
+// How the script found an extra card, in words. Pool minions have no entry.
+const FOUND_VIA_TEXT = {
+  pool:   () => "Tavern spell in the current pool.",
+  linked: (from) => `Linked from ${from} (battlegroundsRelatedCard).`,
+  id:     (from) => `Its id extends ${from}'s id.`,
+  text:   (from) => `Named in ${from}'s text.`,
+  group:  (from) => `Matches a group named in ${from}'s text.`,
+};
 
 function openDetail(cardId) {
   const card = state.cardsById.get(cardId);
   detailTitle.textContent = card.name;
+  const found = state.foundVia[cardId];
+  detailNote.hidden = !found;
+  if (found) detailNote.textContent = FOUND_VIA_TEXT[found.via](found.from);
   detailJson.textContent = JSON.stringify(card, null, 2); // the raw object, as-is
   detail.scrollTop = 0;
   if (!detail.matches(":popover-open")) detail.showPopover();
@@ -374,17 +431,24 @@ function updateKeywordCounts() {
   }
 }
 
+// Remove a fieldset's options (keeping its <legend>), so it can be rebuilt.
+function clearOptions(fieldset) {
+  for (const option of fieldset.querySelectorAll(".option")) option.remove();
+  return fieldset;
+}
+
+// Tier and tribe options depend on the view's cards, so they're rebuilt on each view switch.
 function renderControls() {
   renderRadioGroup(
-    document.getElementById("tier-picker"),
+    clearOptions(document.getElementById("tier-picker")),
     "tier",
-    [{ value: "all", label: "All" }, ...state.tiers.map((t) => ({ value: t, label: `Tier ${t}` }))],
+    [{ value: "all", label: "All" }, ...state.tiers.map((t) => ({ value: t, label: tierLabel(t) }))],
     state.tier,
     (value) => { state.tier = value; render(); }
   );
 
   renderRadioGroup(
-    document.getElementById("tribe-picker"),
+    clearOptions(document.getElementById("tribe-picker")),
     "tribe",
     [{ value: ANY, label: "Any" }, ...state.tribes.map((t) => ({ value: t, label: tribeLabel(t) }))],
     state.tribe,
@@ -400,6 +464,24 @@ function showStatus(message) {
   cardPane.replaceChildren(el("p", "status", message));
 }
 
+let fetchedDate = "unknown date"; // shown under the filters, set by init()
+
+// Switch to another list of cards. A tier or tribe choice is kept if the new
+// view has it, otherwise reset to All / Any. The keyword choice always carries over.
+function setView(view) {
+  state.view = view;
+  state.cards = VIEWS[view].cards;
+  state.tribes = collectTribes(state.cards);
+  state.tiers = [...new Set(state.cards.map(tierOf))].sort(byTierRank);
+  if (!state.tiers.includes(state.tier)) state.tier = "all";
+  if (!state.tribes.includes(state.tribe)) state.tribe = ANY;
+
+  document.getElementById("meta").textContent =
+    `${state.cards.length} ${VIEWS[view].noun} · data from ${fetchedDate}`;
+  renderControls();
+  render();
+}
+
 function init() {
   const data = window.QUICK_TRACK_DATA;
   if (!data) {
@@ -407,18 +489,25 @@ function init() {
     return;
   }
 
-  state.cards = data.cards;
-  state.cardsById = new Map(state.cards.map((card) => [card.id, card]));
-  state.keywordsById = new Map(state.cards.map((card) => [card.id, keywordsOf(card)]));
-  state.tribes = collectTribes(state.cards);
-  state.tiers = [...new Set(state.cards.map((c) => c.techLevel))].sort((a, b) => a - b);
+  VIEWS.pool.cards = data.cards;
+  VIEWS.extras.cards = data.extras ?? []; // older data files have no extras
+  state.foundVia = data.extraFoundVia ?? {};
 
-  const fetched = data.meta.fetchedAt ? data.meta.fetchedAt.slice(0, 10) : "unknown date";
-  document.getElementById("meta").textContent = `${data.meta.count} minions · data from ${fetched}`;
+  // Lookups over both views at once (card ids are unique across them).
+  const allCards = [...VIEWS.pool.cards, ...VIEWS.extras.cards];
+  state.cardsById = new Map(allCards.map((card) => [card.id, card]));
+  state.keywordsById = new Map(allCards.map((card) => [card.id, keywordsOf(card)]));
+  if (data.meta.fetchedAt) fetchedDate = data.meta.fetchedAt.slice(0, 10);
 
-  renderControls();
+  renderRadioGroup(
+    document.getElementById("view-picker"),
+    "view",
+    Object.entries(VIEWS).map(([value, { label }]) => ({ value, label })),
+    state.view,
+    setView
+  );
   renderKeywordPicker();
-  render();
+  setView(state.view);
 }
 
 init();

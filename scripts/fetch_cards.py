@@ -19,6 +19,7 @@ Only the Python standard library is used, so nothing needs installing.
 
 import argparse
 import json
+import re
 import sys
 import urllib.request
 from collections import Counter
@@ -78,6 +79,122 @@ def is_pool_minion(card):
     )
 
 
+def is_pool_spell(card):
+    """A tavern spell Bob's Tavern can offer (current rotation)."""
+    return card.get("isBattlegroundsPoolSpell") is True
+
+
+# ---------------------------------------------------------------------------
+# Extra cards: what the current pool can give you (tokens, generated spells).
+#
+# The dump has no "current rotation" flag for these, so we start from the cards
+# that do have one (pool minions and pool spells) and follow what they point to.
+# Each card we find is followed in turn (a "graph search": cards are nodes,
+# references are edges), so chains like Triple Reward -> ... are covered.
+# ---------------------------------------------------------------------------
+
+EXTRA_TYPES = {"MINION", "SPELL", "BATTLEGROUND_SPELL"}
+
+
+def is_golden(card):
+    # Most goldens carry battlegroundsNormalDbfId; some golden tokens only have
+    # the id pattern (BG34_634_Gt, BG36_332_Gt2).
+    return "battlegroundsNormalDbfId" in card or re.search(r"_G(t\d*)?$", card["id"]) is not None
+
+
+def is_extra_candidate(card):
+    """Could be an extra card: a non-golden BG minion or spell, outside the minion pool.
+    Hero and anomaly cards are left out (out of scope), as are internal [DNT] cards."""
+    return (
+        card.get("set") == "BATTLEGROUNDS"
+        and card.get("type") in EXTRA_TYPES
+        and not is_golden(card)
+        and not is_pool_minion(card)
+        and "[DNT]" not in card["name"]
+        and "HERO" not in card["id"]
+        and "Anomaly" not in card["id"]
+    )
+
+
+def plain_text(card):
+    """Card text without markup ("<b>", "[x]") or line breaks."""
+    return re.sub(r"<[^>]+>|\[x\]", " ", card.get("text") or "").replace("\n", " ")
+
+
+def make_linker(candidates, pool_names):
+    """Return links(card) -> [(target, via)], the candidates that `card` points to.
+    `pool_names` are matched in text too, but lead nowhere: they stop "Sewer Rats"
+    from matching the token "Rat"."""
+    by_dbf = {c["dbfId"]: c for c in candidates}
+    by_name = {}
+    for c in candidates:
+        by_name.setdefault(c["name"].lower(), []).append(c)
+
+    # Tokens' ids often extend their parent's: BG36_520 -> BG36_520t, BG27_084t2.
+    by_parent_id = {}
+    for c in candidates:
+        m = re.fullmatch(r"(.+?)_?t\d*", c["id"])
+        if m:
+            by_parent_id.setdefault(m.group(1), []).append(c)
+
+    # One regex matching any candidate name, longest first (so "Mass Blood Gem"
+    # wins over "Blood Gem"), with an optional plural. Not followed by ":" or
+    # "(3):", which would make it a keyword ("Avenge (3):"), not a card.
+    names = sorted(set(by_name) | pool_names, key=len, reverse=True)
+    name_re = re.compile(
+        r"(?<![\w'])(" + "|".join(map(re.escape, names)) + r")(?:e?s)?(?![\w'])(?!\s*(?:\(\d+\))?:)",
+        re.IGNORECASE,
+    )
+
+    def links(card):
+        found = []
+        related = by_dbf.get(card.get("battlegroundsRelatedCard"))
+        if related:
+            found.append((related, "linked"))
+        found += [(c, "id") for c in by_parent_id.get(card["id"], [])]
+        for match in name_re.finditer(plain_text(card)):
+            found += [(c, "text") for c in by_name.get(match.group(1).lower(), [])]
+        # Bold group names: "a random <b>Chromadrake</b>" -> every "... Chromadrake".
+        # Only when no card has that exact name ("Blood Gem" is a card, not a group).
+        for bold in re.findall(r"<b>(.*?)</b>", card.get("text") or ""):
+            term = re.sub(r"(e?s)?[.,:!]*$", "", bold.strip().lower())
+            if term in by_name or term in pool_names:
+                continue
+            for name, cards in by_name.items():
+                if name.endswith(" " + term):
+                    found += [(c, "group") for c in cards]
+        return found
+
+    return links
+
+
+def find_extras(cards):
+    """Pool spells plus everything reachable from the pool.
+    Returns (extras, found_via), found_via = {card id: {"via": ..., "from": name}}."""
+    candidates = [c for c in cards if is_extra_candidate(c)]
+    pool_names = {c["name"].lower() for c in cards if is_pool_minion(c)}
+    links = make_linker(candidates, pool_names)
+
+    found_via = {}
+    queue = []  # cards still to follow
+    for card in cards:
+        if is_pool_minion(card):
+            queue.append(card)
+        elif is_pool_spell(card) and is_extra_candidate(card):
+            found_via[card["id"]] = {"via": "pool"}
+            queue.append(card)
+
+    while queue:
+        source = queue.pop()
+        for target, via in links(source):
+            if target["id"] not in found_via:
+                found_via[target["id"]] = {"via": via, "from": source["name"]}
+                queue.append(target)
+
+    extras = [c for c in candidates if c["id"] in found_via]
+    return extras, found_via
+
+
 def inspect(cards):
     """Show which Battlegrounds-looking fields exist, and a few example cards."""
     bg_keys = Counter()
@@ -108,21 +225,30 @@ def build(cards, source):
     if dupes:
         print(f"Note: {len(dupes)} names appear more than once (e.g. Duos variants): {dupes[:5]}")
 
+    extras, found_via = find_extras(cards)
+    extras.sort(key=lambda c: c["name"].lower())
+
     output = {
         "meta": {
             "source": source["url"],
             "fetchedAt": source["fetchedAt"],
             "count": len(pool),
+            "extraCount": len(extras),
         },
         # Full card objects are kept so later views (tribes, keywords, text)
         # need no change to this script.
         "cards": pool,
+        "extras": extras,
+        # How each extra card was found, kept apart so card objects stay raw.
+        "extraFoundVia": found_via,
     }
     write_data(output)
 
     per_tier = Counter(c["techLevel"] for c in pool)
     summary = ", ".join(f"T{t}: {per_tier[t]}" for t in sorted(per_tier))
     print(f"Wrote {len(pool)} minions to {OUT_PATH.relative_to(ROOT)}  ({summary})")
+    per_via = Counter(v["via"] for v in found_via.values())
+    print(f"  plus {len(extras)} extra cards  ({', '.join(f'{k}: {n}' for k, n in per_via.most_common())})")
 
 
 def write_data(output):

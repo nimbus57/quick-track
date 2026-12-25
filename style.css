@@ -79,6 +79,18 @@ legend {
   font-size: 0.8em;
 }
 
+/* View choice: the two options side by side, like tabs. */
+#view-picker { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+#view-picker legend { width: 100%; }
+#view-picker .option {
+  flex: 1;
+  text-align: center;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.9em;
+  border: 1px solid var(--border);
+}
+#view-picker .option:has(input:checked) { box-shadow: inset 0 -3px 0 var(--accent); }
+
 /* ---- Middle pane: results ---- */
 
 #card-pane {
@@ -224,6 +236,13 @@ legend {
   font-size: 1.05rem;
   background: var(--panel);
   border-bottom: 1px solid var(--border);
+}
+
+#card-detail-note {
+  margin: 0;
+  padding: 0.6rem 1rem 0;
+  color: var(--muted);
+  font-size: 0.9em;
 }
 
 #card-detail pre {

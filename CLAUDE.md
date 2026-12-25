@@ -20,12 +20,16 @@ base for that. Weigh new features by how quickly they answer a real in-game ques
 
 ## Scope
 
-Set by `is_pool_minion()` in the script, so widening scope (e.g. adding tavern spells) means
+Set by `is_pool_minion()` and `find_extras()` in the script, so widening scope means
 changing the script, not just app.js.
 
-- **Minions only.** No tavern spells, trinkets, anomalies, quests, buddies or heroes.
-- **Current rotation only** (`isBattlegroundsPoolMinion`). No rotated-out minions.
-- **Solo and Duos.** Duos-exclusive minions are included, and not yet marked in the UI.
+- **Two views.** *Minions*: the tavern's minion pool. *Extras*: tavern spells in the pool, plus
+  the tokens and spells the pool gives you (see "Extra cards" below).
+- **Not included:** trinkets, anomalies, quests, buddies, heroes, Timewarped cards. These have
+  no current-rotation flag in the data (checked 2026-12-25), so including them would mean
+  including every rotated-out one too.
+- **Current rotation only** (`isBattlegroundsPoolMinion` / `isBattlegroundsPoolSpell`).
+- **Solo and Duos.** Duos-exclusive cards are included, and not yet marked in the UI.
 
 ## Layout
 
@@ -34,7 +38,7 @@ index.html              three-pane page (tiers | results | tribes) + card pop-ou
 style.css
 app.js                  filtering, grouping, rendering, keywords, pop-out
 scripts/fetch_cards.py  downloads + filters card data
-data/bg-cards.js        generated: `window.QUICK_TRACK_DATA = { meta, cards }`; committed, so patches diff in git
+data/bg-cards.js        generated: `window.QUICK_TRACK_DATA = { meta, cards, extras, extraFoundVia }`; committed, so patches diff in git
 data/raw/               full HearthstoneJSON dump + source.json (git-ignored)
 README.md               user-facing instructions
 ```
@@ -66,7 +70,9 @@ The Battlegrounds fields are **not in HearthstoneJSON's official docs**. Confirm
 | `races` | array of tribes. Use this, not `race`: for dual-tribe minions `race` holds only one. All-type = `"ALL"` |
 | `battlegroundsAssociatedRaces` | tribe(s) a no-tribe minion is tied to (e.g. Hog Watcher → QUILBOAR); likely means it's only in lobbies with that tribe |
 | `battlegroundsPremiumDbfId` | dbfId of the golden version (unused) |
-| `isBattlegroundsPoolSpell` | tavern spell in the pool (unused; spells are out of scope) |
+| `isBattlegroundsPoolSpell` | `true` for tavern spells in the current pool, `false` for other `BATTLEGROUND_SPELL`s |
+| `battlegroundsRelatedCard` | dbfId of a card this one gives you (token or spell); used to find extras |
+| `battlegroundsTimewarpCard` | `1` on Timewarped minions/spells (no rotation flag; unused) |
 
 Counts in the 2026-12-22 data: **281 pool minions**, 28 of them Duos-only
 (T1 23, T2 38, T3 51, T4 65, T5 58, T6 33, T7 13). Elemental has 27, the other nine tribes
@@ -74,8 +80,28 @@ Counts in the 2026-12-22 data: **281 pool minions**, 28 of them Duos-only
 
 `bg-cards.js` keeps the full card objects, so new *minion* views need no script change.
 
-Known issue: the script assumes `latest` redirects to a build-numbered URL, but it doesn't, so
-`meta.source` doesn't record which patch the data is from.
+### Extra cards (`find_extras()`)
+
+No rotation flag exists for tokens, so the script starts from the current pool (pool minions
+and pool spells) and follows what they point to. Every card found is followed in turn (a graph
+search), so chains work. A link is one of:
+
+| `via` | Rule | Example |
+|---|---|---|
+| `pool` | tavern spell in the pool | Fortify |
+| `linked` | `battlegroundsRelatedCard` | Sewer Rat → Half-Shell |
+| `id` | id is the parent's id + `t`/`_t` + optional digit | BG30_123 → BG30_123t "Dig In" |
+| `text` | a card's name appears in the text (plural ok; pool names claim their own text first, so "Sewer Rats" doesn't match "Rat"; a name followed by `:` / `(3):` is a keyword, not a card) | "Get a Blood Gem" |
+| `group` | bold term no card is called, matching the end of card names | "a random **Chromadrake**" → Blue Chromadrake… |
+
+Targets: BG-set minions and spells, not golden, not pool minions, no `[DNT]` names, no
+hero or anomaly cards (`HERO` / `Anomaly` in the id). `extraFoundVia` records the first link
+found per card; the pop-out shows it. 2026-12-22 data: **119 extras** (pool 81, linked 13,
+id 13, text 6, group 6). Blood Gem has 4 cards with the same name (plain, Divine Shield,
+Reborn, Taunt variants).
+
+Known issue (accepted): the script assumes `latest` redirects to a build-numbered URL, but it
+doesn't, so `meta.source` doesn't record which patch the data is from.
 
 ## Architecture
 
@@ -91,7 +117,15 @@ Modelled on the in-game card list: **three panes**.
   tribe section, tier sub-groups inside it, cards A–Z within each tier.
 - **Right:** tribe filter, single choice: Any, one tribe, All-type, or No tribe.
 
-Flow in app.js: `cards → pick tribe sections → filter by tier and keyword → group by tier → render`.
+**View** (top of the left pane): Minions / Extras, a radio group like the others. `VIEWS`
+holds each view's card list; `setView()` puts it in `state.cards`, recomputes `state.tribes` /
+`state.tiers`, rebuilds the tier and tribe pickers, and keeps the tier/tribe choice if the new
+view has it. Everything downstream only reads `state.cards`, so all filters work on both views.
+Non-minions get the tribe key `SPELL` ("Spell" section); cards with no `techLevel` get
+`NO_TIER` ("No tier", sorted last, via `tierOf()`). Spell tiles show gold cost, not stats.
+With Tribe = Any, empty tribe sections are hidden.
+
+Flow in app.js: `view's cards → pick tribe sections → filter by tier and keyword → group by tier → render`.
 `buildView()` returns `[{ tribe, count, tiers: [{ tier, cards }] }]` and the render functions
 draw that. All three filters use one generic `renderRadioGroup()` (an option's `label` may be
 text or an element). The per-filter tests `matchesTier()` / `hasKeyword()` are shared by
@@ -106,14 +140,14 @@ Tribe rules (`sectionTribes()` / `tribesOf()`):
 - Filtering uses the *printed* tribe (`races`). `battlegroundsAssociatedRaces` is not used yet
   (see open questions).
 - A selected tribe with no cards at the selected tier shows "No minions at tier N." rather
-  than disappearing.
+  than disappearing. (Under Any, empty sections are hidden.)
 
 Display names for tribe keys live in `TRIBE_LABELS` (e.g. `MECHANICAL` → "Mech").
 "Any" (filter off) and "All-type" (the minion type) are deliberately labelled differently.
 
 ## Current state (v1)
 
-- Three panes as above. Middle pane scrolls on its own; tribe titles are sticky.
+- Three panes as above, two views (Minions / Extras). Middle pane scrolls on its own; tribe titles are sticky.
   Below 45rem wide the panes stack: tiers, tribes, then results.
 - Card tiles: name + attack/health ("2/4") on top; printed keywords as full-word chips below,
   coloured by group (combat / trigger / other; the keyword filter's headings are the legend), in the fixed order of
@@ -125,7 +159,8 @@ Display names for tribe keys live in `TRIBE_LABELS` (e.g. `MECHANICAL` → "Mech
   Sin'dorei Straight Shot's "Remove ... <b>Resilient</b>" gave it a false chip). Keywords are
   computed once at startup into `state.keywordsById`; card objects stay untouched so the pop-out shows raw data.
 - Card detail: each card tile is a `<button>`; clicking shows the card's raw JSON object
-  (`JSON.stringify(card, null, 2)`, no reformatting) in a centred pop-out
+  (`JSON.stringify(card, null, 2)`, no reformatting), and for extra cards a line saying how
+  the script found it (`FOUND_VIA_TEXT`), in a centred pop-out
   (`<div id="card-detail" popover="manual">`). Click the same card or anywhere outside to close;
   Esc closes; clicking another card switches. Closing is handled in JS (one delegated `click`
   listener on `document`) rather than the browser's built-in light dismiss, so "click the same
@@ -134,26 +169,31 @@ Display names for tribe keys live in `TRIBE_LABELS` (e.g. `MECHANICAL` → "Mech
 
 ## Roadmap (rough order)
 
-1. Sanity-check counts per tier and tribe against the game.
+1. Sanity check, by hand (Jeremy, in the app):
+   a. Go through every card in the Minions view against the game (incl. counts per tier and tribe).
+   b. Then the Extras cards that have no current-rotation flag: everything not `via: "pool"`
+      (38 in the 2026-12-22 data). Each card's pop-out says how it was found. Wrong matches
+      mean a rule in `find_extras()` needs tightening.
 2. ~~Keyword filter~~ (done: single choice, with counts). Maybe later: keyword *grouping*
    in the results, or picking several keywords.
 3. Maybe: grey out filter options that would show nothing (keywords already have counts; tiers
    and tribes don't yet).
 4. More card detail on tiles (text, maybe art).
-5. Later: the full list of Battlegrounds cards, not just pool minions, to work with separately.
-   Findings from the 2026-12-04 dump:
-   - Tavern spells: `isBattlegroundsPoolSpell` (80 cards), same kind of flag as the minions.
-   - 47 pool minions link a related card (token or spell) via `battlegroundsRelatedCard`
-     (a dbfId, e.g. Sewer Rat → Half-Shell). The rest are only named in `text`, so finding
-     those means fuzzy name-matching.
-   - `set: "BATTLEGROUNDS"` covers 6,173 cards (heroes, enchantments, trinkets, anomalies,
-     goldens, rotated-out cards). Too broad alone; filter by `type` and other fields.
+5. ~~Extra cards~~ (first cut done: Extras view, see "Extra cards" under Data). Next:
+   check the list against the game; maybe trinkets / anomalies / Timewarped if a rotation
+   source turns up. `set: "BATTLEGROUNDS"` covers 6,174 cards (heroes, enchantments, trinkets,
+   anomalies, goldens, rotated-out cards), too broad alone.
+6. Mark Duos-only cards on tiles (decided: a marker, no Solo / Duos toggle).
+
+## Decisions (2026-12-25)
+
+- Duos-only cards: a marker on the tile, no Solo / Duos toggle (roadmap 6).
+- No-tribe minions with `battlegroundsAssociatedRaces` (e.g. Hog Watcher): only under No tribe
+  for now. Tying them into their tribe's section probably makes sense, but not yet.
+- Naga stays its own tribe, even with only 2 cards.
+- `meta.source` not recording the patch: fine as is.
 
 ## Open questions (decide before the relevant step)
 
-- Duos-only minions are in the pool now: mark them on tiles, or add a Solo / Duos toggle?
-- Tavern spells, trinkets, anomalies, quests: still out, or add some later?
-- No-tribe minions with `battlegroundsAssociatedRaces` (3 in the 2026-12-04 data): also show
-  them inside their associated tribe's section (marked), or only under No tribe (current)?
-- Naga only appears on 2 dual-tribe minions, so it gets a tiny section. Keep it as its own tribe,
-  or hide tribes with very few cards?
+- Trinkets, anomalies, quests, Timewarped: the data has no rotation flag for them. Add them
+  all (rotated-out ones included), find another source, or keep them out?
