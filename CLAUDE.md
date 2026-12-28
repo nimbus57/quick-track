@@ -113,9 +113,18 @@ Modelled on the in-game card list: **three panes**.
   legend, A–Z within each group. The headings are options too (value = group key, e.g.
   `"combat"`): minions with any keyword in that group. Each option shows a count: minions you'd see if you picked it,
   given the current tier and tribe (dual-tribe minions count once). Then the data date.
-- **Middle:** results, always grouped **tribe first, then tier**, a nested list. One box per
+- **Middle:** results. Boxes layout (default): grouped **tribe first, then tier**, a nested list. One box per
   tribe section, tier sub-groups inside it, cards A–Z within each tier.
 - **Right:** tribe filter, single choice: Any, one tribe, All-type, or No tribe.
+
+**Layout** (under View): Boxes / List, `LAYOUTS` + `state.layout`. List is the slim one: a box
+per tier, one list in CSS columns ordered by tribe then A–Z, one outlined row per card
+(two-letter tribe badge from `tribeAbbr()`, name + chips, tribe, stats), dual-tribe
+minions once, under their first tribe that's being shown (`listTribe()`). Each tribe's run of rows
+is tinted with the next of 4 cycling colours (`.block-0`–`.block-3`), only so neighbouring tribes
+differ; a colour doesn't stand for a tribe.
+Same filters: `buildList()` / `renderListTier()` sit beside `buildView()` /
+`renderTribeSection()`, sharing `groupByTier()` and `cardButton()`; `renderResults()` picks.
 
 **View** (top of the left pane): Minions / Extras, a radio group like the others. `VIEWS`
 holds each view's card list; `setView()` puts it in `state.cards`, recomputes `state.tribes` /
@@ -129,7 +138,7 @@ Flow in app.js: `view's cards → pick tribe sections → filter by tier and key
 `buildView()` returns `[{ tribe, count, tiers: [{ tier, cards }] }]` and the render functions
 draw that. All three filters use one generic `renderRadioGroup()` (an option's `label` may be
 text or an element). The per-filter tests `matchesTier()` / `hasKeyword()` are shared by
-`buildView()` and `updateKeywordCounts()`, which `render()` calls so counts follow the filters.
+`buildView()`, `buildList()` and `updateKeywordCounts()`, which `render()` calls so counts follow the filters.
 
 Tribe rules (`sectionTribes()` / `tribesOf()`):
 - Tribes come from the card's `races` (fallback `race`); no tribe → our own key `"NONE"`.
@@ -195,6 +204,8 @@ Display names for tribe keys live in `TRIBE_LABELS` (e.g. `MECHANICAL` → "Mech
   for now. Tying them into their tribe's section probably makes sense, but not yet.
 - Naga stays its own tribe, even with only 2 cards.
 - `meta.source` not recording the patch: fine as is.
+- List rows keep both the two-letter tribe badge and the full tribe name (2026-12-28): the full
+  name helps anyone who doesn't know the abbreviations.
 
 ## Open questions (decide before the relevant step)
 

@@ -79,17 +79,17 @@ legend {
   font-size: 0.8em;
 }
 
-/* View choice: the two options side by side, like tabs. */
-#view-picker { display: flex; flex-wrap: wrap; gap: 0.25rem; }
-#view-picker legend { width: 100%; }
-#view-picker .option {
+/* View and layout choices: the two options side by side, like tabs. */
+.tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.tabs legend { width: 100%; }
+.tabs .option {
   flex: 1;
   text-align: center;
   padding: 0.3rem 0.4rem;
   font-size: 0.9em;
   border: 1px solid var(--border);
 }
-#view-picker .option:has(input:checked) { box-shadow: inset 0 -3px 0 var(--accent); }
+.tabs .option:has(input:checked) { box-shadow: inset 0 -3px 0 var(--accent); }
 
 /* ---- Middle pane: results ---- */
 
@@ -98,15 +98,15 @@ legend {
   padding: 1rem;
 }
 
-.tribe-group {
+.result-box {
   background: var(--box);
   border: 1px solid var(--border);
   border-radius: 6px;
   margin-bottom: 1rem;
 }
 
-.tribe-group h2 {
-  position: sticky;  /* tribe name stays visible while scrolling through it */
+.result-box h2 {
+  position: sticky;  /* box title stays visible while scrolling through it */
   top: -1rem;        /* cancels #card-pane's top padding */
   z-index: 1;
   margin: 0;
@@ -212,6 +212,58 @@ legend {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* ---- List layout: one line per card ---- */
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  columns: 22rem;     /* as many 22rem+ columns as fit; the order runs down each one */
+  column-gap: 0.75rem;
+}
+.rows li {
+  break-inside: avoid;  /* never split a row across two columns */
+  padding-bottom: 0.25rem;  /* gap between cards */
+}
+
+/* These rows are also .card, so this must come after the .card rules. */
+.card-row {
+  display: grid;
+  grid-template-columns: 1.7rem 1fr 6.5rem 2.6rem;  /* badge | name + chips | tribe | stats */
+  align-items: baseline;
+  gap: 0.5rem;
+  height: auto;
+  padding: 0.15rem 0.5rem;
+}
+/* Tribe blocks: a faint row tint and a matching badge. Colours just alternate
+   (see BLOCK_COLORS in app.js); only the hue differs between them. */
+.block-0 { --hue: 210; }  /* blue */
+.block-1 { --hue: 35; }   /* amber */
+.block-2 { --hue: 330; }  /* pink */
+.block-3 { --hue: 85; }   /* lime */
+.card-row { background: hsl(var(--hue) 28% 14%); }
+
+.row-badges { display: grid; gap: 0.15rem; }  /* dual-tribe: two badges, stacked */
+.tribe-badge {
+  padding: 0.05rem 0;
+  border-radius: 3px;
+  background: hsl(var(--hue) 40% 28%);
+  color: hsl(var(--hue) 70% 85%);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-align: center;
+}
+.row-main {
+  display: flex;
+  flex-wrap: wrap;    /* chips drop to a second line if the name is long */
+  align-items: baseline;
+  gap: 0.1rem 0.35rem;
+}
+.row-tribe { color: var(--muted); font-size: 0.85em; }
+.card-row .card-stats { text-align: right; }
 
 /* ---- Card detail pop-out (centred by the browser's popover defaults) ---- */
 
