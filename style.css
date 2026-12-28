@@ -240,17 +240,16 @@ legend {
 
 #card-detail-note {
   margin: 0;
-  padding: 0.6rem 1rem 0;
+  padding: 0 1rem 1rem;
   color: var(--muted);
   font-size: 0.9em;
 }
 
-#card-detail pre {
+#card-detail-text {
   margin: 0;
-  padding: 0.8rem 1rem 1rem;
-  font: 13px/1.45 ui-monospace, Consolas, "Cascadia Mono", monospace;
-  white-space: pre-wrap;      /* wrap long text fields instead of scrolling sideways */
-  overflow-wrap: anywhere;
+  padding: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
 }
 
 .empty, .status {

@@ -215,6 +215,13 @@ function el(tag, className, text) {
   return node;
 }
 
+// Attack/health ("2/4") for a minion, gold cost ("3 gold") for a spell.
+function statsOf(card) {
+  return card.type === "MINION"
+    ? `${card.attack ?? "?"}/${card.health ?? "?"}`
+    : `${card.cost ?? "?"} gold`;
+}
+
 function renderTierGroup({ tier, cards }) {
   const group = el("div", "tier-group");
   const heading = el("h3", null, `${tierLabel(tier)} `);
@@ -227,13 +234,9 @@ function renderTierGroup({ tier, cards }) {
     button.type = "button";
     button.dataset.cardId = card.id; // looked up in state.cardsById on click
 
-    // Top line: name on the left; on the right attack/health ("2/4") for a
-    // minion, gold cost ("3 gold") for a spell.
-    const stats = card.type === "MINION"
-      ? `${card.attack ?? "?"}/${card.health ?? "?"}`
-      : `${card.cost ?? "?"} gold`;
+    // Top line: name on the left, stats on the right.
     const top = el("span", "card-top");
-    top.append(el("span", "card-name", card.name), el("span", "card-stats", stats));
+    top.append(el("span", "card-name", card.name), el("span", "card-stats", statsOf(card)));
     button.append(top);
 
     // Keyword chips underneath, if the card has any.
@@ -292,7 +295,7 @@ function render() {
 // index.html has one <div id="card-detail" popover="manual">. The popover API
 // puts it above everything (the "top layer") and centres it. "manual" means we
 // decide when it closes, which gives exact toggle behaviour:
-//   - click a card            -> show that card's data
+//   - click a card            -> show that card's text
 //   - click the same card     -> close
 //   - click a different card  -> switch to that card
 //   - click anywhere else     -> close   (Esc closes too)
@@ -301,7 +304,7 @@ function render() {
 const detail = document.getElementById("card-detail");
 const detailTitle = document.getElementById("card-detail-title");
 const detailNote = document.getElementById("card-detail-note");
-const detailJson = document.getElementById("card-detail-json");
+const detailText = document.getElementById("card-detail-text");
 let openCardId = null;
 
 // How the script found an extra card, in words. Pool minions have no entry.
@@ -313,13 +316,26 @@ const FOUND_VIA_TEXT = {
   group:  (from) => `Matches a group named in ${from}'s text.`,
 };
 
+// Turn a card's text into DOM nodes, keeping its bold. The data uses <b>, <i>,
+// a "[x]" layout marker and non-breaking spaces; only <b> matters here. (Line
+// breaks are just card layout; the browser shows them as spaces.)
+// Splitting on the <b> and </b> tags leaves the bold parts at odd positions.
+// Building nodes, rather than setting innerHTML, means downloaded data is never
+// run as HTML.
+function cardTextNodes(card) {
+  const text = (card.text ?? "").replace(/\[x\]|<\/?i>/g, "").replaceAll("\u00a0", " ");
+  if (!text) return ["No card text."];
+  return text.split(/<\/?b>/).map((part, i) => (i % 2 === 1 ? el("b", null, part) : part));
+}
+
 function openDetail(cardId) {
   const card = state.cardsById.get(cardId);
-  detailTitle.textContent = card.name;
+  const tribes = tribesOf(card).map(tribeLabel).join(", ");
+  detailTitle.textContent = `${card.name} : ${tribes} : ${statsOf(card)}`;
   const found = state.foundVia[cardId];
   detailNote.hidden = !found;
   if (found) detailNote.textContent = FOUND_VIA_TEXT[found.via](found.from);
-  detailJson.textContent = JSON.stringify(card, null, 2); // the raw object, as-is
+  detailText.replaceChildren(...cardTextNodes(card));
   detail.scrollTop = 0;
   if (!detail.matches(":popover-open")) detail.showPopover();
   openCardId = cardId;

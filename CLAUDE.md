@@ -157,9 +157,10 @@ Display names for tribe keys live in `TRIBE_LABELS` (e.g. `MECHANICAL` → "Mech
   still has no tag, so it's the one keyword regex-matched in `text`. Other keywords must NOT be
   text-matched: text often only mentions a keyword ("Summon two Cublings with <b>Taunt</b>";
   Sin'dorei Straight Shot's "Remove ... <b>Resilient</b>" gave it a false chip). Keywords are
-  computed once at startup into `state.keywordsById`; card objects stay untouched so the pop-out shows raw data.
-- Card detail: each card tile is a `<button>`; clicking shows the card's raw JSON object
-  (`JSON.stringify(card, null, 2)`, no reformatting), and for extra cards a line saying how
+  computed once at startup into `state.keywordsById`; card objects stay untouched.
+- Card detail: each card tile is a `<button>`; clicking shows a header
+  (`Name : Tribe : attack/health`, gold cost for spells) and the card's text
+  (`cardTextNodes()`, keeps bold, drops other markup), and for extra cards a line saying how
   the script found it (`FOUND_VIA_TEXT`), in a centred pop-out
   (`<div id="card-detail" popover="manual">`). Click the same card or anywhere outside to close;
   Esc closes; clicking another card switches. Closing is handled in JS (one delegated `click`

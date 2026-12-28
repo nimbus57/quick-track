@@ -11,7 +11,7 @@ Open `index.html` in a browser.
 - **Middle pane:** results, one box per tribe (in Extras, spells get a "Spell" box), tiers nested inside, cards A–Z within each tier. With tribe = Any, empty boxes are hidden.
 - **Right pane:** tribe filter (Any, a single tribe, All-type, or No tribe). Picking one tribe also shows the All-type box. Minions with two tribes appear in both boxes.
 - **Card tiles:** name, attack/health (`4/6`) or a spell's gold cost, and printed keywords as chips coloured by group (combat, trigger, other).
-- **Click a card** to see its raw JSON in a centred pop-out; extra cards also say how they were found. Click it again, click outside, or press Esc to close.
+- **Click a card** to see its tribe, stats and text in a centred pop-out; extra cards also say how they were found. Click it again, click outside, or press Esc to close.
 
 ## Files
 
